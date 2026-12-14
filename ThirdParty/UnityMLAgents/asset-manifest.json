@@ -1,0 +1,1156 @@
+[
+  {
+    "path": "Assets/ML-Agents/Examples/Crawler.meta",
+    "upstreamBlob": "4fb04d8bcb9ffea3bb7d564eb80d757434e76d3e",
+    "actualBlob": "4fb04d8bcb9ffea3bb7d564eb80d757434e76d3e",
+    "status": "Unchanged"
+  },
+  {
+    "path": "Assets/ML-Agents/Examples/Crawler/Demos.meta",
+    "upstreamBlob": "af879d255e31c11fc03263d18bad5c8b9f2c1c75",
+    "actualBlob": "af879d255e31c11fc03263d18bad5c8b9f2c1c75",
+    "status": "Unchanged"
+  },
+  {
+    "path": "Assets/ML-Agents/Examples/Crawler/Prefabs.meta",
+    "upstreamBlob": "fd4f82ef5d8582e86698f236cd4f24683a3c5b9f",
+    "actualBlob": "fd4f82ef5d8582e86698f236cd4f24683a3c5b9f",
+    "status": "Unchanged"
+  },
+  {
+    "path": "Assets/ML-Agents/Examples/Crawler/Prefabs/Crawler.prefab",
+    "upstreamBlob": "051236ac96caca584af76253a789c6db367f2d74",
+    "actualBlob": "051236ac96caca584af76253a789c6db367f2d74",
+    "status": "Unchanged"
+  },
+  {
+    "path": "Assets/ML-Agents/Examples/Crawler/Prefabs/Crawler.prefab.meta",
+    "upstreamBlob": "422297a540fba1c3973fd3c8df89adf1afe2d904",
+    "actualBlob": "422297a540fba1c3973fd3c8df89adf1afe2d904",
+    "status": "Unchanged"
+  },
+  {
+    "path": "Assets/ML-Agents/Examples/Crawler/Prefabs/Platform.prefab",
+    "upstreamBlob": "cee132c16f57f3e8c03cadb5e45849520756a4b0",
+    "actualBlob": "cee132c16f57f3e8c03cadb5e45849520756a4b0",
+    "status": "Unchanged"
+  },
+  {
+    "path": "Assets/ML-Agents/Examples/Crawler/Prefabs/Platform.prefab.meta",
+    "upstreamBlob": "b0797211a4b978e67b5d23611256cf12f5218182",
+    "actualBlob": "b0797211a4b978e67b5d23611256cf12f5218182",
+    "status": "Unchanged"
+  },
+  {
+    "path": "Assets/ML-Agents/Examples/Crawler/Scenes.meta",
+    "upstreamBlob": "5737ee4e64b23a4b12223b885a8dc0627e214478",
+    "actualBlob": "5737ee4e64b23a4b12223b885a8dc0627e214478",
+    "status": "Unchanged"
+  },
+  {
+    "path": "Assets/ML-Agents/Examples/Crawler/Scenes/Crawler.unity",
+    "upstreamBlob": "8ecffe53fed8fc5bf8d319287ef96994a1752d80",
+    "actualBlob": "8ecffe53fed8fc5bf8d319287ef96994a1752d80",
+    "status": "Unchanged"
+  },
+  {
+    "path": "Assets/ML-Agents/Examples/Crawler/Scenes/Crawler.unity.meta",
+    "upstreamBlob": "7c605a1266b00a659f91fe5b412d9bef00b473de",
+    "actualBlob": "7c605a1266b00a659f91fe5b412d9bef00b473de",
+    "status": "Unchanged"
+  },
+  {
+    "path": "Assets/ML-Agents/Examples/Crawler/Scripts.meta",
+    "upstreamBlob": "89fa2636506a555885a4fb90456e7efed1388afa",
+    "actualBlob": "89fa2636506a555885a4fb90456e7efed1388afa",
+    "status": "Unchanged"
+  },
+  {
+    "path": "Assets/ML-Agents/Examples/Crawler/Scripts/CrawlerAgent.cs",
+    "upstreamBlob": "080c2e0f6d600f2fc6920936816131bf4af4e345",
+    "actualBlob": "080c2e0f6d600f2fc6920936816131bf4af4e345",
+    "status": "Unchanged"
+  },
+  {
+    "path": "Assets/ML-Agents/Examples/Crawler/Scripts/CrawlerAgent.cs.meta",
+    "upstreamBlob": "b572571aed9fe3b891fb9e73ba7d02cd945e9f66",
+    "actualBlob": "b572571aed9fe3b891fb9e73ba7d02cd945e9f66",
+    "status": "Unchanged"
+  },
+  {
+    "path": "Assets/ML-Agents/Examples/Crawler/TFModels.meta",
+    "upstreamBlob": "1bbb387ce814202c7724b4c02a95e96da49bc61d",
+    "actualBlob": "1bbb387ce814202c7724b4c02a95e96da49bc61d",
+    "status": "Unchanged"
+  },
+  {
+    "path": "Assets/ML-Agents/Examples/Crawler/TFModels/Crawler.onnx",
+    "upstreamBlob": "4fd86d66058efb02d29c3ced35ce01d379be265b",
+    "actualBlob": "4fd86d66058efb02d29c3ced35ce01d379be265b",
+    "status": "Unchanged"
+  },
+  {
+    "path": "Assets/ML-Agents/Examples/Crawler/TFModels/Crawler.onnx.meta",
+    "upstreamBlob": "f34121c807a68320af6ad71bd8bff218ab8a9876",
+    "actualBlob": "f34121c807a68320af6ad71bd8bff218ab8a9876",
+    "status": "Unchanged"
+  },
+  {
+    "path": "Assets/ML-Agents/Examples/SharedAssets.meta",
+    "upstreamBlob": "7883bbb630a040f705e17096a6f0e494cba8a7b8",
+    "actualBlob": "7883bbb630a040f705e17096a6f0e494cba8a7b8",
+    "status": "Unchanged"
+  },
+  {
+    "path": "Assets/ML-Agents/Examples/SharedAssets/Materials.meta",
+    "upstreamBlob": "04998f19317b2a95e1e6d81b5fcba9e045177b64",
+    "actualBlob": "04998f19317b2a95e1e6d81b5fcba9e045177b64",
+    "status": "Unchanged"
+  },
+  {
+    "path": "Assets/ML-Agents/Examples/SharedAssets/Materials/AgentBlue.mat",
+    "upstreamBlob": "98afe276c85991a80022bc840443e213ce8898c9",
+    "actualBlob": "98afe276c85991a80022bc840443e213ce8898c9",
+    "status": "Unchanged"
+  },
+  {
+    "path": "Assets/ML-Agents/Examples/SharedAssets/Materials/AgentBlue.mat.meta",
+    "upstreamBlob": "af271123ae08485db742a26f9ae345361c61e7f3",
+    "actualBlob": "af271123ae08485db742a26f9ae345361c61e7f3",
+    "status": "Unchanged"
+  },
+  {
+    "path": "Assets/ML-Agents/Examples/SharedAssets/Materials/AgentPurple.mat",
+    "upstreamBlob": "752521c0f45d6141109b03ae00738f5a4e47fdd0",
+    "actualBlob": "752521c0f45d6141109b03ae00738f5a4e47fdd0",
+    "status": "Unchanged"
+  },
+  {
+    "path": "Assets/ML-Agents/Examples/SharedAssets/Materials/AgentPurple.mat.meta",
+    "upstreamBlob": "d59a9ba8e77e77a915cfc39235ee3b36fd2e044e",
+    "actualBlob": "d59a9ba8e77e77a915cfc39235ee3b36fd2e044e",
+    "status": "Unchanged"
+  },
+  {
+    "path": "Assets/ML-Agents/Examples/SharedAssets/Materials/BallMat.mat",
+    "upstreamBlob": "4e66ca8b9846c2c6a921e4542b93d8d257c0c0c4",
+    "actualBlob": "4e66ca8b9846c2c6a921e4542b93d8d257c0c0c4",
+    "status": "Unchanged"
+  },
+  {
+    "path": "Assets/ML-Agents/Examples/SharedAssets/Materials/BallMat.mat.meta",
+    "upstreamBlob": "94dd19c08e0708194a8e07da81a59623a51a4194",
+    "actualBlob": "94dd19c08e0708194a8e07da81a59623a51a4194",
+    "status": "Unchanged"
+  },
+  {
+    "path": "Assets/ML-Agents/Examples/SharedAssets/Materials/Black.mat",
+    "upstreamBlob": "07140c97f397a1c527f787e10909de9bb65efbb1",
+    "actualBlob": "07140c97f397a1c527f787e10909de9bb65efbb1",
+    "status": "Unchanged"
+  },
+  {
+    "path": "Assets/ML-Agents/Examples/SharedAssets/Materials/Black.mat.meta",
+    "upstreamBlob": "ac5ac6b21d236c6735a015fbcb25bb5776f3f3a0",
+    "actualBlob": "ac5ac6b21d236c6735a015fbcb25bb5776f3f3a0",
+    "status": "Unchanged"
+  },
+  {
+    "path": "Assets/ML-Agents/Examples/SharedAssets/Materials/Brown.mat",
+    "upstreamBlob": "0570f195c8093ff1780d52a3aa3b6fe73a1a64c4",
+    "actualBlob": "0570f195c8093ff1780d52a3aa3b6fe73a1a64c4",
+    "status": "Unchanged"
+  },
+  {
+    "path": "Assets/ML-Agents/Examples/SharedAssets/Materials/Brown.mat.meta",
+    "upstreamBlob": "b0f3634acda65f037478dc6c01418d31c3e184a8",
+    "actualBlob": "b0f3634acda65f037478dc6c01418d31c3e184a8",
+    "status": "Unchanged"
+  },
+  {
+    "path": "Assets/ML-Agents/Examples/SharedAssets/Materials/Checkers_Ball.mat",
+    "upstreamBlob": "2be8f242e379e27a1a7bba575a798897f8828d63",
+    "actualBlob": "2be8f242e379e27a1a7bba575a798897f8828d63",
+    "status": "Unchanged"
+  },
+  {
+    "path": "Assets/ML-Agents/Examples/SharedAssets/Materials/Checkers_Ball.mat.meta",
+    "upstreamBlob": "3111a082783eca01dc3109a3847123dd780c56b8",
+    "actualBlob": "3111a082783eca01dc3109a3847123dd780c56b8",
+    "status": "Unchanged"
+  },
+  {
+    "path": "Assets/ML-Agents/Examples/SharedAssets/Materials/Checkers_Gray.mat",
+    "upstreamBlob": "537e65029cb7bfb6c0636768048d90beb93de382",
+    "actualBlob": "537e65029cb7bfb6c0636768048d90beb93de382",
+    "status": "Unchanged"
+  },
+  {
+    "path": "Assets/ML-Agents/Examples/SharedAssets/Materials/Checkers_Gray.mat.meta",
+    "upstreamBlob": "87be1afdc39ac2241a46df7b6acdce319c4bd9d0",
+    "actualBlob": "87be1afdc39ac2241a46df7b6acdce319c4bd9d0",
+    "status": "Unchanged"
+  },
+  {
+    "path": "Assets/ML-Agents/Examples/SharedAssets/Materials/Door.mat",
+    "upstreamBlob": "1b625f314ffe5d44f72391a2a67354ae8fd61e0f",
+    "actualBlob": "1b625f314ffe5d44f72391a2a67354ae8fd61e0f",
+    "status": "Unchanged"
+  },
+  {
+    "path": "Assets/ML-Agents/Examples/SharedAssets/Materials/Door.mat.meta",
+    "upstreamBlob": "d49ff8d65b3941fb7659c2647f18d5f2ae877500",
+    "actualBlob": "d49ff8d65b3941fb7659c2647f18d5f2ae877500",
+    "status": "Unchanged"
+  },
+  {
+    "path": "Assets/ML-Agents/Examples/SharedAssets/Materials/Eye.mat",
+    "upstreamBlob": "703bddeb2b720271b3f10738fb6345fe61da8e16",
+    "actualBlob": "703bddeb2b720271b3f10738fb6345fe61da8e16",
+    "status": "Unchanged"
+  },
+  {
+    "path": "Assets/ML-Agents/Examples/SharedAssets/Materials/Eye.mat.meta",
+    "upstreamBlob": "9e5b564d11fda58f2699d9efa6df692b366fe303",
+    "actualBlob": "9e5b564d11fda58f2699d9efa6df692b366fe303",
+    "status": "Unchanged"
+  },
+  {
+    "path": "Assets/ML-Agents/Examples/SharedAssets/Materials/GrayMiddle.mat",
+    "upstreamBlob": "1adb713177213a1159646b90aca6718b81bf1308",
+    "actualBlob": "1adb713177213a1159646b90aca6718b81bf1308",
+    "status": "Unchanged"
+  },
+  {
+    "path": "Assets/ML-Agents/Examples/SharedAssets/Materials/GrayMiddle.mat.meta",
+    "upstreamBlob": "e03ac173c7880e1002098a234e86bab8e98df36a",
+    "actualBlob": "e03ac173c7880e1002098a234e86bab8e98df36a",
+    "status": "Unchanged"
+  },
+  {
+    "path": "Assets/ML-Agents/Examples/SharedAssets/Materials/Green.mat",
+    "upstreamBlob": "590df8d52d3b1f8b777c4eeb5d6bd4b4fd38f807",
+    "actualBlob": "590df8d52d3b1f8b777c4eeb5d6bd4b4fd38f807",
+    "status": "Unchanged"
+  },
+  {
+    "path": "Assets/ML-Agents/Examples/SharedAssets/Materials/Green.mat.meta",
+    "upstreamBlob": "c3e31582957281d65cf3245c2626ce70ca1500ab",
+    "actualBlob": "c3e31582957281d65cf3245c2626ce70ca1500ab",
+    "status": "Unchanged"
+  },
+  {
+    "path": "Assets/ML-Agents/Examples/SharedAssets/Materials/GridMat.mat",
+    "upstreamBlob": "5ea90fe810159b093a45fddaf613554c5fd381b5",
+    "actualBlob": "5ea90fe810159b093a45fddaf613554c5fd381b5",
+    "status": "Unchanged"
+  },
+  {
+    "path": "Assets/ML-Agents/Examples/SharedAssets/Materials/GridMat.mat.meta",
+    "upstreamBlob": "2f55eb51317b96740a0ff0fceef26af2276b45c2",
+    "actualBlob": "2f55eb51317b96740a0ff0fceef26af2276b45c2",
+    "status": "Unchanged"
+  },
+  {
+    "path": "Assets/ML-Agents/Examples/SharedAssets/Materials/GridMatBall.mat",
+    "upstreamBlob": "b44fc369cd871e8bde8f69d8edf0e7dced419405",
+    "actualBlob": "b44fc369cd871e8bde8f69d8edf0e7dced419405",
+    "status": "Unchanged"
+  },
+  {
+    "path": "Assets/ML-Agents/Examples/SharedAssets/Materials/GridMatBall.mat.meta",
+    "upstreamBlob": "ac711d624b4f59bf1bfdc630fcd2f77fe101a6cf",
+    "actualBlob": "ac711d624b4f59bf1bfdc630fcd2f77fe101a6cf",
+    "status": "Unchanged"
+  },
+  {
+    "path": "Assets/ML-Agents/Examples/SharedAssets/Materials/GridMatFloor.mat",
+    "upstreamBlob": "e26ffac9c680ebaf0d1138811244f76b6ee67725",
+    "actualBlob": "e26ffac9c680ebaf0d1138811244f76b6ee67725",
+    "status": "Unchanged"
+  },
+  {
+    "path": "Assets/ML-Agents/Examples/SharedAssets/Materials/GridMatFloor.mat.meta",
+    "upstreamBlob": "f92774ef5ac46960b4fe68ae0e4a3d3fdfce2e21",
+    "actualBlob": "f92774ef5ac46960b4fe68ae0e4a3d3fdfce2e21",
+    "status": "Unchanged"
+  },
+  {
+    "path": "Assets/ML-Agents/Examples/SharedAssets/Materials/GridMatHallway.mat",
+    "upstreamBlob": "eb37de823af2df7072aa9807fc1e7129eed99906",
+    "actualBlob": "eb37de823af2df7072aa9807fc1e7129eed99906",
+    "status": "Unchanged"
+  },
+  {
+    "path": "Assets/ML-Agents/Examples/SharedAssets/Materials/GridMatHallway.mat.meta",
+    "upstreamBlob": "c8534a9c2c49aad4279f9f28ebe6367b803630e6",
+    "actualBlob": "c8534a9c2c49aad4279f9f28ebe6367b803630e6",
+    "status": "Unchanged"
+  },
+  {
+    "path": "Assets/ML-Agents/Examples/SharedAssets/Materials/GridMatMoveable.mat",
+    "upstreamBlob": "6848cdb2d4cdd75dee0085ca711279418e72c891",
+    "actualBlob": "6848cdb2d4cdd75dee0085ca711279418e72c891",
+    "status": "Unchanged"
+  },
+  {
+    "path": "Assets/ML-Agents/Examples/SharedAssets/Materials/GridMatMoveable.mat.meta",
+    "upstreamBlob": "3653132039f136c97e30f95c2dd87ca3a5079ec5",
+    "actualBlob": "3653132039f136c97e30f95c2dd87ca3a5079ec5",
+    "status": "Unchanged"
+  },
+  {
+    "path": "Assets/ML-Agents/Examples/SharedAssets/Materials/GridPatternShader.shader",
+    "upstreamBlob": "9979743aea1c7fad27c1370d0c2f044f489f45cf",
+    "actualBlob": "9979743aea1c7fad27c1370d0c2f044f489f45cf",
+    "status": "Unchanged"
+  },
+  {
+    "path": "Assets/ML-Agents/Examples/SharedAssets/Materials/GridPatternShader.shader.meta",
+    "upstreamBlob": "d4263593563da525236ba007f3fae79e73feab04",
+    "actualBlob": "d4263593563da525236ba007f3fae79e73feab04",
+    "status": "Unchanged"
+  },
+  {
+    "path": "Assets/ML-Agents/Examples/SharedAssets/Materials/Headband.mat",
+    "upstreamBlob": "13b5854401121e714a66c0cfcac42cd501591113",
+    "actualBlob": "13b5854401121e714a66c0cfcac42cd501591113",
+    "status": "Unchanged"
+  },
+  {
+    "path": "Assets/ML-Agents/Examples/SharedAssets/Materials/Headband.mat.meta",
+    "upstreamBlob": "2d90b1a9f6ff355a09150318a4195b9ff4a7c1b9",
+    "actualBlob": "2d90b1a9f6ff355a09150318a4195b9ff4a7c1b9",
+    "status": "Unchanged"
+  },
+  {
+    "path": "Assets/ML-Agents/Examples/SharedAssets/Materials/LightGreen.mat",
+    "upstreamBlob": "3dd657a61d28d621291cf790cd78177909181917",
+    "actualBlob": "3dd657a61d28d621291cf790cd78177909181917",
+    "status": "Unchanged"
+  },
+  {
+    "path": "Assets/ML-Agents/Examples/SharedAssets/Materials/LightGreen.mat.meta",
+    "upstreamBlob": "ae89492b24c649e09937028db02551ee976fc1de",
+    "actualBlob": "ae89492b24c649e09937028db02551ee976fc1de",
+    "status": "Unchanged"
+  },
+  {
+    "path": "Assets/ML-Agents/Examples/SharedAssets/Materials/LightGrey.mat",
+    "upstreamBlob": "f27b491a8c7223b2156b4c9c4c2549d650587264",
+    "actualBlob": "f27b491a8c7223b2156b4c9c4c2549d650587264",
+    "status": "Unchanged"
+  },
+  {
+    "path": "Assets/ML-Agents/Examples/SharedAssets/Materials/LightGrey.mat.meta",
+    "upstreamBlob": "313168784bfc04ad882173605944e43fcdfc8bc5",
+    "actualBlob": "313168784bfc04ad882173605944e43fcdfc8bc5",
+    "status": "Unchanged"
+  },
+  {
+    "path": "Assets/ML-Agents/Examples/SharedAssets/Materials/LightRed.mat",
+    "upstreamBlob": "b047938101d3ed066bcfb85dd82a11dfa617fe54",
+    "actualBlob": "b047938101d3ed066bcfb85dd82a11dfa617fe54",
+    "status": "Unchanged"
+  },
+  {
+    "path": "Assets/ML-Agents/Examples/SharedAssets/Materials/LightRed.mat.meta",
+    "upstreamBlob": "cf86f1d399ccda7eb747c3250c24e53b7cab0a3c",
+    "actualBlob": "cf86f1d399ccda7eb747c3250c24e53b7cab0a3c",
+    "status": "Unchanged"
+  },
+  {
+    "path": "Assets/ML-Agents/Examples/SharedAssets/Materials/LogoSymbol.mat",
+    "upstreamBlob": "b577c7d2e7f7fb16bed55e31c9f469115c57d907",
+    "actualBlob": "b577c7d2e7f7fb16bed55e31c9f469115c57d907",
+    "status": "Unchanged"
+  },
+  {
+    "path": "Assets/ML-Agents/Examples/SharedAssets/Materials/LogoSymbol.mat.meta",
+    "upstreamBlob": "51b1f5ed37813c38ceb5dc6d423e90ae144d54fc",
+    "actualBlob": "51b1f5ed37813c38ceb5dc6d423e90ae144d54fc",
+    "status": "Unchanged"
+  },
+  {
+    "path": "Assets/ML-Agents/Examples/SharedAssets/Materials/Net.mat",
+    "upstreamBlob": "6375528858fd79bdc22d508abbff6a8451eb91e5",
+    "actualBlob": "6375528858fd79bdc22d508abbff6a8451eb91e5",
+    "status": "Unchanged"
+  },
+  {
+    "path": "Assets/ML-Agents/Examples/SharedAssets/Materials/Net.mat.meta",
+    "upstreamBlob": "b795cf26cac2dc87eaa1723903224e426caad16e",
+    "actualBlob": "b795cf26cac2dc87eaa1723903224e426caad16e",
+    "status": "Unchanged"
+  },
+  {
+    "path": "Assets/ML-Agents/Examples/SharedAssets/Materials/Orange.mat",
+    "upstreamBlob": "d6865f08294ba15133d4ec2489a5dd0d6f4cee12",
+    "actualBlob": "d6865f08294ba15133d4ec2489a5dd0d6f4cee12",
+    "status": "Unchanged"
+  },
+  {
+    "path": "Assets/ML-Agents/Examples/SharedAssets/Materials/Orange.mat.meta",
+    "upstreamBlob": "63d90aafd4602ff51c0db7a75f197f678182f206",
+    "actualBlob": "63d90aafd4602ff51c0db7a75f197f678182f206",
+    "status": "Unchanged"
+  },
+  {
+    "path": "Assets/ML-Agents/Examples/SharedAssets/Materials/Outline.mat",
+    "upstreamBlob": "d7df39c32981c6e1e50f8330ef6ff68b04f3f74b",
+    "actualBlob": "d7df39c32981c6e1e50f8330ef6ff68b04f3f74b",
+    "status": "Unchanged"
+  },
+  {
+    "path": "Assets/ML-Agents/Examples/SharedAssets/Materials/Outline.mat.meta",
+    "upstreamBlob": "ebd91373e0e4b13a3a194c3175a63c6980902029",
+    "actualBlob": "ebd91373e0e4b13a3a194c3175a63c6980902029",
+    "status": "Unchanged"
+  },
+  {
+    "path": "Assets/ML-Agents/Examples/SharedAssets/Materials/Purple.mat",
+    "upstreamBlob": "2cf609e1359b6736449da1640424d1a274ebbf3f",
+    "actualBlob": "2cf609e1359b6736449da1640424d1a274ebbf3f",
+    "status": "Unchanged"
+  },
+  {
+    "path": "Assets/ML-Agents/Examples/SharedAssets/Materials/Purple.mat.meta",
+    "upstreamBlob": "c8eb5652f7019603868837dd1ac22ee0d314e3d0",
+    "actualBlob": "c8eb5652f7019603868837dd1ac22ee0d314e3d0",
+    "status": "Unchanged"
+  },
+  {
+    "path": "Assets/ML-Agents/Examples/SharedAssets/Materials/Red.mat",
+    "upstreamBlob": "8e744aa4d4ef5b5a05449136e5bc611b566cff11",
+    "actualBlob": "8e744aa4d4ef5b5a05449136e5bc611b566cff11",
+    "status": "Unchanged"
+  },
+  {
+    "path": "Assets/ML-Agents/Examples/SharedAssets/Materials/Red.mat.meta",
+    "upstreamBlob": "429c30fd299a8705329fc7e89dc61dc1ccace2c5",
+    "actualBlob": "429c30fd299a8705329fc7e89dc61dc1ccace2c5",
+    "status": "Unchanged"
+  },
+  {
+    "path": "Assets/ML-Agents/Examples/SharedAssets/Materials/ShaderOutline.shader",
+    "upstreamBlob": "2daffef41ebda3f2026bfd4290b9f979002852f5",
+    "actualBlob": "2daffef41ebda3f2026bfd4290b9f979002852f5",
+    "status": "Unchanged"
+  },
+  {
+    "path": "Assets/ML-Agents/Examples/SharedAssets/Materials/ShaderOutline.shader.meta",
+    "upstreamBlob": "dcbd0f9d60e69f78dc910f43ca9a62765bda365e",
+    "actualBlob": "dcbd0f9d60e69f78dc910f43ca9a62765bda365e",
+    "status": "Unchanged"
+  },
+  {
+    "path": "Assets/ML-Agents/Examples/SharedAssets/Materials/ShaderRadialGrid.shader",
+    "upstreamBlob": "3de3352442ff603dfd07f638c5cb5c9258b49fff",
+    "actualBlob": "3de3352442ff603dfd07f638c5cb5c9258b49fff",
+    "status": "Unchanged"
+  },
+  {
+    "path": "Assets/ML-Agents/Examples/SharedAssets/Materials/ShaderRadialGrid.shader.meta",
+    "upstreamBlob": "4c2cd2b597fa76bc575efe75fab563f735dfba13",
+    "actualBlob": "4c2cd2b597fa76bc575efe75fab563f735dfba13",
+    "status": "Unchanged"
+  },
+  {
+    "path": "Assets/ML-Agents/Examples/SharedAssets/Materials/Textures.meta",
+    "upstreamBlob": "88a23bc01c7abe16752703287bc2fd9679d45a2c",
+    "actualBlob": "88a23bc01c7abe16752703287bc2fd9679d45a2c",
+    "status": "Unchanged"
+  },
+  {
+    "path": "Assets/ML-Agents/Examples/SharedAssets/Materials/Textures/CheckersGray_BC.png",
+    "upstreamBlob": "084b1d5806ec5b4d8f96123c16a5fd518b008552",
+    "actualBlob": "084b1d5806ec5b4d8f96123c16a5fd518b008552",
+    "status": "Unchanged"
+  },
+  {
+    "path": "Assets/ML-Agents/Examples/SharedAssets/Materials/Textures/CheckersGray_BC.png.meta",
+    "upstreamBlob": "b5f603db9e690fd7d8b365cad7d07ba60636d206",
+    "actualBlob": "b5f603db9e690fd7d8b365cad7d07ba60636d206",
+    "status": "Unchanged"
+  },
+  {
+    "path": "Assets/ML-Agents/Examples/SharedAssets/Materials/Textures/Checkers_CO.tif",
+    "upstreamBlob": "880260fa7c16788bdde6f8c0b1797d6cc265ea12",
+    "actualBlob": "880260fa7c16788bdde6f8c0b1797d6cc265ea12",
+    "status": "Unchanged"
+  },
+  {
+    "path": "Assets/ML-Agents/Examples/SharedAssets/Materials/Textures/Checkers_CO.tif.meta",
+    "upstreamBlob": "be4eeb4ccfbb8bdabc1ec84c896c50e448ee9c29",
+    "actualBlob": "be4eeb4ccfbb8bdabc1ec84c896c50e448ee9c29",
+    "status": "Unchanged"
+  },
+  {
+    "path": "Assets/ML-Agents/Examples/SharedAssets/Materials/Textures/Checkers_NO.png",
+    "upstreamBlob": "6de82c7b55d47b160f6e41b241eb9cc1617a712a",
+    "actualBlob": "6de82c7b55d47b160f6e41b241eb9cc1617a712a",
+    "status": "Unchanged"
+  },
+  {
+    "path": "Assets/ML-Agents/Examples/SharedAssets/Materials/Textures/Checkers_NO.png.meta",
+    "upstreamBlob": "0c617a3ff7c702bbc1fcf6e626fe8abc99202478",
+    "actualBlob": "0c617a3ff7c702bbc1fcf6e626fe8abc99202478",
+    "status": "Unchanged"
+  },
+  {
+    "path": "Assets/ML-Agents/Examples/SharedAssets/Materials/Textures/LogoCube.png",
+    "upstreamBlob": "a23ed303d1d0f96312cb97129f859190757a51e5",
+    "actualBlob": "a23ed303d1d0f96312cb97129f859190757a51e5",
+    "status": "Unchanged"
+  },
+  {
+    "path": "Assets/ML-Agents/Examples/SharedAssets/Materials/Textures/LogoCube.png.meta",
+    "upstreamBlob": "3ad0a748eaa6a8f64fe684e764414e4a795f1a65",
+    "actualBlob": "610f0533d4e6fc6856dd5b4a50158cf2a2f6cfe4",
+    "status": "Unity texture importer upgrade",
+    "preNoticeBlob": "d5eb590542f86fa0b293284065afdb437c2362fb",
+    "modificationNotice": "YAML header comments document the importer upgrade and publication notice."
+  },
+  {
+    "path": "Assets/ML-Agents/Examples/SharedAssets/Materials/Textures/NetAL.tif",
+    "upstreamBlob": "8d4c1f7ffec352f3525c4bd0183445a14bce6901",
+    "actualBlob": "8d4c1f7ffec352f3525c4bd0183445a14bce6901",
+    "status": "Unchanged"
+  },
+  {
+    "path": "Assets/ML-Agents/Examples/SharedAssets/Materials/Textures/NetAL.tif.meta",
+    "upstreamBlob": "045e2683e7e9cc84fa232f5f0b96bf5493fb74db",
+    "actualBlob": "045e2683e7e9cc84fa232f5f0b96bf5493fb74db",
+    "status": "Unchanged"
+  },
+  {
+    "path": "Assets/ML-Agents/Examples/SharedAssets/Materials/Textures/U_Logo_White_RGB.png",
+    "upstreamBlob": "385a5558fa869966830fab2a306d749d112d9c33",
+    "actualBlob": "385a5558fa869966830fab2a306d749d112d9c33",
+    "status": "Unchanged"
+  },
+  {
+    "path": "Assets/ML-Agents/Examples/SharedAssets/Materials/Textures/U_Logo_White_RGB.png.meta",
+    "upstreamBlob": "c339b6cd706d2ffcb913c03b6abbc69c470322ab",
+    "actualBlob": "2790dc8b4e716fd95cea2d014b39f5daeddb65ef",
+    "status": "Unity texture importer upgrade",
+    "preNoticeBlob": "688048e066b28c96937060af3b67c9ec31d7f318",
+    "modificationNotice": "YAML header comments document the importer upgrade and publication notice."
+  },
+  {
+    "path": "Assets/ML-Agents/Examples/SharedAssets/Materials/Textures/gridTexture.png",
+    "upstreamBlob": "024c58fa4af7c1c5f46368734327811d56ba63a7",
+    "actualBlob": "024c58fa4af7c1c5f46368734327811d56ba63a7",
+    "status": "Unchanged"
+  },
+  {
+    "path": "Assets/ML-Agents/Examples/SharedAssets/Materials/Textures/gridTexture.png.meta",
+    "upstreamBlob": "a0356d2e89485809f4f3a2b67bb0e428121f2296",
+    "actualBlob": "a0356d2e89485809f4f3a2b67bb0e428121f2296",
+    "status": "Unchanged"
+  },
+  {
+    "path": "Assets/ML-Agents/Examples/SharedAssets/Materials/UIDefault.mat",
+    "upstreamBlob": "0fe5ed45840c3d0611a8fd228a9c08611e448d2f",
+    "actualBlob": "0fe5ed45840c3d0611a8fd228a9c08611e448d2f",
+    "status": "Unchanged"
+  },
+  {
+    "path": "Assets/ML-Agents/Examples/SharedAssets/Materials/UIDefault.mat.meta",
+    "upstreamBlob": "7aae6070c101a22f28761b3531d0fcb27308190a",
+    "actualBlob": "7aae6070c101a22f28761b3531d0fcb27308190a",
+    "status": "Unchanged"
+  },
+  {
+    "path": "Assets/ML-Agents/Examples/SharedAssets/Materials/White.mat",
+    "upstreamBlob": "d06d059e6ba514991640d7a4047982f032f4d604",
+    "actualBlob": "d06d059e6ba514991640d7a4047982f032f4d604",
+    "status": "Unchanged"
+  },
+  {
+    "path": "Assets/ML-Agents/Examples/SharedAssets/Materials/White.mat.meta",
+    "upstreamBlob": "a440f5fcf4c352b97161cdef69a9f6c2a849e09f",
+    "actualBlob": "a440f5fcf4c352b97161cdef69a9f6c2a849e09f",
+    "status": "Unchanged"
+  },
+  {
+    "path": "Assets/ML-Agents/Examples/SharedAssets/Materials/Yellow.mat",
+    "upstreamBlob": "2d5515371959f669cc0c30b986b3b9609fa75686",
+    "actualBlob": "2d5515371959f669cc0c30b986b3b9609fa75686",
+    "status": "Unchanged"
+  },
+  {
+    "path": "Assets/ML-Agents/Examples/SharedAssets/Materials/Yellow.mat.meta",
+    "upstreamBlob": "7a1d8e973e032b6f1412d226ffe8500a15ebf24f",
+    "actualBlob": "7a1d8e973e032b6f1412d226ffe8500a15ebf24f",
+    "status": "Unchanged"
+  },
+  {
+    "path": "Assets/ML-Agents/Examples/SharedAssets/Meshes.meta",
+    "upstreamBlob": "69d173bba9c86cd1945a95597452d1680641f1a1",
+    "actualBlob": "69d173bba9c86cd1945a95597452d1680641f1a1",
+    "status": "Unchanged"
+  },
+  {
+    "path": "Assets/ML-Agents/Examples/SharedAssets/Meshes/AgentCube.fbx",
+    "upstreamBlob": "2642fc91f6b3b1dfacd742d7b43df0f2d357f717",
+    "actualBlob": "2642fc91f6b3b1dfacd742d7b43df0f2d357f717",
+    "status": "Unchanged"
+  },
+  {
+    "path": "Assets/ML-Agents/Examples/SharedAssets/Meshes/AgentCube.fbx.meta",
+    "upstreamBlob": "7685d0d0286341e17d02dcf5c2673d6a950c2c64",
+    "actualBlob": "7685d0d0286341e17d02dcf5c2673d6a950c2c64",
+    "status": "Unchanged"
+  },
+  {
+    "path": "Assets/ML-Agents/Examples/SharedAssets/Meshes/LongNarrowPlatform.fbx",
+    "upstreamBlob": "6da819b583cd700a3ed92af14618c0040b9e0a80",
+    "actualBlob": "6da819b583cd700a3ed92af14618c0040b9e0a80",
+    "status": "Unchanged"
+  },
+  {
+    "path": "Assets/ML-Agents/Examples/SharedAssets/Meshes/LongNarrowPlatform.fbx.meta",
+    "upstreamBlob": "6fa6b61127b34aa976745fbcd500e7264cf1072a",
+    "actualBlob": "6fa6b61127b34aa976745fbcd500e7264cf1072a",
+    "status": "Unchanged"
+  },
+  {
+    "path": "Assets/ML-Agents/Examples/SharedAssets/Meshes/LongPlatform.fbx",
+    "upstreamBlob": "1aaf1d36b0dd5d43dd3fc3cd5a2bc69c7f07dc8c",
+    "actualBlob": "1aaf1d36b0dd5d43dd3fc3cd5a2bc69c7f07dc8c",
+    "status": "Unchanged"
+  },
+  {
+    "path": "Assets/ML-Agents/Examples/SharedAssets/Meshes/LongPlatform.fbx.meta",
+    "upstreamBlob": "ddd3a30676da7684e4fe90159c6e74c49e3a5a30",
+    "actualBlob": "ddd3a30676da7684e4fe90159c6e74c49e3a5a30",
+    "status": "Unchanged"
+  },
+  {
+    "path": "Assets/ML-Agents/Examples/SharedAssets/Meshes/symbol_circle.fbx",
+    "upstreamBlob": "50c814a77e50448bcda28e122f2bfe7b2429d0d6",
+    "actualBlob": "50c814a77e50448bcda28e122f2bfe7b2429d0d6",
+    "status": "Unchanged"
+  },
+  {
+    "path": "Assets/ML-Agents/Examples/SharedAssets/Meshes/symbol_circle.fbx.meta",
+    "upstreamBlob": "1c4a9995d44b21b246a27f6da5697b4c0c16df0c",
+    "actualBlob": "1c4a9995d44b21b246a27f6da5697b4c0c16df0c",
+    "status": "Unchanged"
+  },
+  {
+    "path": "Assets/ML-Agents/Examples/SharedAssets/Meshes/symbol_star.fbx",
+    "upstreamBlob": "473aff1920213ae67496cbd79dfd69e7b6e43ed0",
+    "actualBlob": "473aff1920213ae67496cbd79dfd69e7b6e43ed0",
+    "status": "Unchanged"
+  },
+  {
+    "path": "Assets/ML-Agents/Examples/SharedAssets/Meshes/symbol_star.fbx.meta",
+    "upstreamBlob": "0e7e3c468091f96455bead25e108f8eab40a5245",
+    "actualBlob": "0e7e3c468091f96455bead25e108f8eab40a5245",
+    "status": "Unchanged"
+  },
+  {
+    "path": "Assets/ML-Agents/Examples/SharedAssets/Meshes/symbol_tri.fbx",
+    "upstreamBlob": "36843ae7cb39fc04990d716422e430679116095b",
+    "actualBlob": "36843ae7cb39fc04990d716422e430679116095b",
+    "status": "Unchanged"
+  },
+  {
+    "path": "Assets/ML-Agents/Examples/SharedAssets/Meshes/symbol_tri.fbx.meta",
+    "upstreamBlob": "731dafdc6550f967deaf1d83741f49202a4f22b3",
+    "actualBlob": "731dafdc6550f967deaf1d83741f49202a4f22b3",
+    "status": "Unchanged"
+  },
+  {
+    "path": "Assets/ML-Agents/Examples/SharedAssets/Meshes/symbol_x.fbx",
+    "upstreamBlob": "9bb644e1beaf79c1ed2f05c76a8c5f635f9af3b3",
+    "actualBlob": "9bb644e1beaf79c1ed2f05c76a8c5f635f9af3b3",
+    "status": "Unchanged"
+  },
+  {
+    "path": "Assets/ML-Agents/Examples/SharedAssets/Meshes/symbol_x.fbx.meta",
+    "upstreamBlob": "9338127395e010b19944f08c54f022129a8b26d0",
+    "actualBlob": "9338127395e010b19944f08c54f022129a8b26d0",
+    "status": "Unchanged"
+  },
+  {
+    "path": "Assets/ML-Agents/Examples/SharedAssets/Prefabs.meta",
+    "upstreamBlob": "413a49a058c4c8c1e1f6eac1d6b1a09a992e1e67",
+    "actualBlob": "413a49a058c4c8c1e1f6eac1d6b1a09a992e1e67",
+    "status": "Unchanged"
+  },
+  {
+    "path": "Assets/ML-Agents/Examples/SharedAssets/Prefabs/AgentCubeBeveled_Blue.prefab",
+    "upstreamBlob": "14cf112fe1dd1a9913060c52686773ac30531f3e",
+    "actualBlob": "14cf112fe1dd1a9913060c52686773ac30531f3e",
+    "status": "Unchanged"
+  },
+  {
+    "path": "Assets/ML-Agents/Examples/SharedAssets/Prefabs/AgentCubeBeveled_Blue.prefab.meta",
+    "upstreamBlob": "9f8a90f997ebd1c8860c39f137363c45243a017d",
+    "actualBlob": "9f8a90f997ebd1c8860c39f137363c45243a017d",
+    "status": "Unchanged"
+  },
+  {
+    "path": "Assets/ML-Agents/Examples/SharedAssets/Prefabs/AgentCubeBeveled_Purple.prefab",
+    "upstreamBlob": "b0f16acb2fc947d18f178dc44cd83ed27689dc43",
+    "actualBlob": "b0f16acb2fc947d18f178dc44cd83ed27689dc43",
+    "status": "Unchanged"
+  },
+  {
+    "path": "Assets/ML-Agents/Examples/SharedAssets/Prefabs/AgentCubeBeveled_Purple.prefab.meta",
+    "upstreamBlob": "bd844b54a6a5d4d93bb173811e63bd1773c3f5ce",
+    "actualBlob": "bd844b54a6a5d4d93bb173811e63bd1773c3f5ce",
+    "status": "Unchanged"
+  },
+  {
+    "path": "Assets/ML-Agents/Examples/SharedAssets/Prefabs/AgentCubeWithCamera_Blue.prefab",
+    "upstreamBlob": "f267305c4218a4cf5f723ff2b5f2907bc326bb21",
+    "actualBlob": "f267305c4218a4cf5f723ff2b5f2907bc326bb21",
+    "status": "Unchanged"
+  },
+  {
+    "path": "Assets/ML-Agents/Examples/SharedAssets/Prefabs/AgentCubeWithCamera_Blue.prefab.meta",
+    "upstreamBlob": "40da7452b67fc8bf837ef8238d74fa0c020957dd",
+    "actualBlob": "40da7452b67fc8bf837ef8238d74fa0c020957dd",
+    "status": "Unchanged"
+  },
+  {
+    "path": "Assets/ML-Agents/Examples/SharedAssets/Prefabs/AgentCubeWithCamera_Purple.prefab",
+    "upstreamBlob": "702c4d105aea08835a445aac0859762b567cb82d",
+    "actualBlob": "702c4d105aea08835a445aac0859762b567cb82d",
+    "status": "Unchanged"
+  },
+  {
+    "path": "Assets/ML-Agents/Examples/SharedAssets/Prefabs/AgentCubeWithCamera_Purple.prefab.meta",
+    "upstreamBlob": "48255a9187b9773b3f9c08207ebcbdea73e8942d",
+    "actualBlob": "48255a9187b9773b3f9c08207ebcbdea73e8942d",
+    "status": "Unchanged"
+  },
+  {
+    "path": "Assets/ML-Agents/Examples/SharedAssets/Prefabs/AgentCube_Blue.prefab",
+    "upstreamBlob": "6316e3063685edf5fc0a900ccc308de0ba8df1e2",
+    "actualBlob": "6316e3063685edf5fc0a900ccc308de0ba8df1e2",
+    "status": "Unchanged"
+  },
+  {
+    "path": "Assets/ML-Agents/Examples/SharedAssets/Prefabs/AgentCube_Blue.prefab.meta",
+    "upstreamBlob": "a0106fc9241c7f557658e52715676bd12449a0ae",
+    "actualBlob": "a0106fc9241c7f557658e52715676bd12449a0ae",
+    "status": "Unchanged"
+  },
+  {
+    "path": "Assets/ML-Agents/Examples/SharedAssets/Prefabs/AgentCube_Purple.prefab",
+    "upstreamBlob": "9f3a977d895ab67cc91b6a7b75837222921fe484",
+    "actualBlob": "9f3a977d895ab67cc91b6a7b75837222921fe484",
+    "status": "Unchanged"
+  },
+  {
+    "path": "Assets/ML-Agents/Examples/SharedAssets/Prefabs/AgentCube_Purple.prefab.meta",
+    "upstreamBlob": "ab30641bc58735a0abd07686abf6e2b56c59ee47",
+    "actualBlob": "ab30641bc58735a0abd07686abf6e2b56c59ee47",
+    "status": "Unchanged"
+  },
+  {
+    "path": "Assets/ML-Agents/Examples/SharedAssets/Prefabs/Canvas_Watermark.prefab",
+    "upstreamBlob": "078274d921ad2f73b63417a271c607fbc2ba1488",
+    "actualBlob": "078274d921ad2f73b63417a271c607fbc2ba1488",
+    "status": "Unchanged"
+  },
+  {
+    "path": "Assets/ML-Agents/Examples/SharedAssets/Prefabs/Canvas_Watermark.prefab.meta",
+    "upstreamBlob": "22504d9589b651b4817f46eda25c26214c989c05",
+    "actualBlob": "22504d9589b651b4817f46eda25c26214c989c05",
+    "status": "Unchanged"
+  },
+  {
+    "path": "Assets/ML-Agents/Examples/SharedAssets/Prefabs/DirectionIndicator.prefab",
+    "upstreamBlob": "d3f976b1b908f021ab0012e3fafd159d5946297a",
+    "actualBlob": "d3f976b1b908f021ab0012e3fafd159d5946297a",
+    "status": "Unchanged"
+  },
+  {
+    "path": "Assets/ML-Agents/Examples/SharedAssets/Prefabs/DirectionIndicator.prefab.meta",
+    "upstreamBlob": "e9be066cbc3a73e153cc0dbf4aab50f13a472f69",
+    "actualBlob": "e9be066cbc3a73e153cc0dbf4aab50f13a472f69",
+    "status": "Unchanged"
+  },
+  {
+    "path": "Assets/ML-Agents/Examples/SharedAssets/Prefabs/Directional_Light.prefab",
+    "upstreamBlob": "f6cbffb608b6721af2416699ddb1162a7f3fb6fd",
+    "actualBlob": "f6cbffb608b6721af2416699ddb1162a7f3fb6fd",
+    "status": "Unchanged"
+  },
+  {
+    "path": "Assets/ML-Agents/Examples/SharedAssets/Prefabs/Directional_Light.prefab.meta",
+    "upstreamBlob": "7e04d96f745ac3b565bfac3684ebeadceebbc970",
+    "actualBlob": "7e04d96f745ac3b565bfac3684ebeadceebbc970",
+    "status": "Unchanged"
+  },
+  {
+    "path": "Assets/ML-Agents/Examples/SharedAssets/Prefabs/DynamicTargetPlatform.prefab",
+    "upstreamBlob": "0ab8eec1688f1bb94e0450f5574589bdfbf8c7ef",
+    "actualBlob": "0ab8eec1688f1bb94e0450f5574589bdfbf8c7ef",
+    "status": "Unchanged"
+  },
+  {
+    "path": "Assets/ML-Agents/Examples/SharedAssets/Prefabs/DynamicTargetPlatform.prefab.meta",
+    "upstreamBlob": "f579fdddb8453f0d68b35d74f56abd955bcd55d0",
+    "actualBlob": "f579fdddb8453f0d68b35d74f56abd955bcd55d0",
+    "status": "Unchanged"
+  },
+  {
+    "path": "Assets/ML-Agents/Examples/SharedAssets/Prefabs/Logo-PlaneMesh-BLACK.prefab",
+    "upstreamBlob": "01d7dfde6fa5bdd17c6f0cba2a0bea57040c9847",
+    "actualBlob": "01d7dfde6fa5bdd17c6f0cba2a0bea57040c9847",
+    "status": "Unchanged"
+  },
+  {
+    "path": "Assets/ML-Agents/Examples/SharedAssets/Prefabs/Logo-PlaneMesh-BLACK.prefab.meta",
+    "upstreamBlob": "19beb6fc316df17c048060520f60d021b897e4df",
+    "actualBlob": "19beb6fc316df17c048060520f60d021b897e4df",
+    "status": "Unchanged"
+  },
+  {
+    "path": "Assets/ML-Agents/Examples/SharedAssets/Prefabs/Logo-PlaneMesh-GRAY.prefab",
+    "upstreamBlob": "7ed0074b4c16fb40b58ee58d335fca97a56f86d3",
+    "actualBlob": "7ed0074b4c16fb40b58ee58d335fca97a56f86d3",
+    "status": "Unchanged"
+  },
+  {
+    "path": "Assets/ML-Agents/Examples/SharedAssets/Prefabs/Logo-PlaneMesh-GRAY.prefab.meta",
+    "upstreamBlob": "9b1f182ad0feca342324e746ee7a5a2d716a7891",
+    "actualBlob": "9b1f182ad0feca342324e746ee7a5a2d716a7891",
+    "status": "Unchanged"
+  },
+  {
+    "path": "Assets/ML-Agents/Examples/SharedAssets/Prefabs/Logo-PlaneMesh-WHITE.prefab",
+    "upstreamBlob": "547c3d96d49ee93a246c15d272b6cb988f919368",
+    "actualBlob": "547c3d96d49ee93a246c15d272b6cb988f919368",
+    "status": "Unchanged"
+  },
+  {
+    "path": "Assets/ML-Agents/Examples/SharedAssets/Prefabs/Logo-PlaneMesh-WHITE.prefab.meta",
+    "upstreamBlob": "34881eb304c5fffa8f47d8cb8b4f5b3bf117d2f8",
+    "actualBlob": "34881eb304c5fffa8f47d8cb8b4f5b3bf117d2f8",
+    "status": "Unchanged"
+  },
+  {
+    "path": "Assets/ML-Agents/Examples/SharedAssets/Prefabs/OrientationCube.prefab",
+    "upstreamBlob": "3fae12c028f72c963e5f5c28dde0ff136dd2d61e",
+    "actualBlob": "3fae12c028f72c963e5f5c28dde0ff136dd2d61e",
+    "status": "Unchanged"
+  },
+  {
+    "path": "Assets/ML-Agents/Examples/SharedAssets/Prefabs/OrientationCube.prefab.meta",
+    "upstreamBlob": "86e172fbca87a87d94d6da227dca1e6f0d2d813b",
+    "actualBlob": "86e172fbca87a87d94d6da227dca1e6f0d2d813b",
+    "status": "Unchanged"
+  },
+  {
+    "path": "Assets/ML-Agents/Examples/SharedAssets/Prefabs/PlatformDynamicTarget.prefab",
+    "upstreamBlob": "7d450d6885a6457a8a9f23d9832ba6bb4e3de5dc",
+    "actualBlob": "7d450d6885a6457a8a9f23d9832ba6bb4e3de5dc",
+    "status": "Unchanged"
+  },
+  {
+    "path": "Assets/ML-Agents/Examples/SharedAssets/Prefabs/PlatformDynamicTarget.prefab.meta",
+    "upstreamBlob": "e71b08a262cfc94341e911dc6acbebdd19a8e286",
+    "actualBlob": "e71b08a262cfc94341e911dc6acbebdd19a8e286",
+    "status": "Unchanged"
+  },
+  {
+    "path": "Assets/ML-Agents/Examples/SharedAssets/Prefabs/Platforms.meta",
+    "upstreamBlob": "950e32cf2fdf3bd01df89ba74d302e64d4162071",
+    "actualBlob": "950e32cf2fdf3bd01df89ba74d302e64d4162071",
+    "status": "Unchanged"
+  },
+  {
+    "path": "Assets/ML-Agents/Examples/SharedAssets/Prefabs/Platforms/LongPlatform.prefab",
+    "upstreamBlob": "5e6071ab9e6835f9e07a6e76e2b5649d59af683e",
+    "actualBlob": "5e6071ab9e6835f9e07a6e76e2b5649d59af683e",
+    "status": "Unchanged"
+  },
+  {
+    "path": "Assets/ML-Agents/Examples/SharedAssets/Prefabs/Platforms/LongPlatform.prefab.meta",
+    "upstreamBlob": "2e590f73bff485b7df99cb52d09d5e621075881e",
+    "actualBlob": "2e590f73bff485b7df99cb52d09d5e621075881e",
+    "status": "Unchanged"
+  },
+  {
+    "path": "Assets/ML-Agents/Examples/SharedAssets/Prefabs/Symbol_O.prefab",
+    "upstreamBlob": "84c33c99f8abb85596e66bffaa4f01b80a33d50d",
+    "actualBlob": "84c33c99f8abb85596e66bffaa4f01b80a33d50d",
+    "status": "Unchanged"
+  },
+  {
+    "path": "Assets/ML-Agents/Examples/SharedAssets/Prefabs/Symbol_O.prefab.meta",
+    "upstreamBlob": "9987a5e630dd36d3f84aef7e5ad978e160e0a2a9",
+    "actualBlob": "9987a5e630dd36d3f84aef7e5ad978e160e0a2a9",
+    "status": "Unchanged"
+  },
+  {
+    "path": "Assets/ML-Agents/Examples/SharedAssets/Prefabs/Symbol_Star.prefab",
+    "upstreamBlob": "60cd94be6e2f0d214adb4ced51c54ca9e80633a9",
+    "actualBlob": "60cd94be6e2f0d214adb4ced51c54ca9e80633a9",
+    "status": "Unchanged"
+  },
+  {
+    "path": "Assets/ML-Agents/Examples/SharedAssets/Prefabs/Symbol_Star.prefab.meta",
+    "upstreamBlob": "8539c0be31087685835c28783b10b38bdb9b7f46",
+    "actualBlob": "8539c0be31087685835c28783b10b38bdb9b7f46",
+    "status": "Unchanged"
+  },
+  {
+    "path": "Assets/ML-Agents/Examples/SharedAssets/Prefabs/Symbol_Triangle.prefab",
+    "upstreamBlob": "16e38f8886fc31e3c819596bfce3699ce8aa4a2b",
+    "actualBlob": "16e38f8886fc31e3c819596bfce3699ce8aa4a2b",
+    "status": "Unchanged"
+  },
+  {
+    "path": "Assets/ML-Agents/Examples/SharedAssets/Prefabs/Symbol_Triangle.prefab.meta",
+    "upstreamBlob": "55b361e67178570805929019f5c2b239458cde4d",
+    "actualBlob": "55b361e67178570805929019f5c2b239458cde4d",
+    "status": "Unchanged"
+  },
+  {
+    "path": "Assets/ML-Agents/Examples/SharedAssets/Prefabs/Symbol_X.prefab",
+    "upstreamBlob": "82444502bd0d22cfc17ed49b9f00c7413f8fb038",
+    "actualBlob": "82444502bd0d22cfc17ed49b9f00c7413f8fb038",
+    "status": "Unchanged"
+  },
+  {
+    "path": "Assets/ML-Agents/Examples/SharedAssets/Prefabs/Symbol_X.prefab.meta",
+    "upstreamBlob": "517ff7d4e6b0fd942da495bd1682bd0de1fb8e64",
+    "actualBlob": "517ff7d4e6b0fd942da495bd1682bd0de1fb8e64",
+    "status": "Unchanged"
+  },
+  {
+    "path": "Assets/ML-Agents/Examples/SharedAssets/Prefabs/Targets.meta",
+    "upstreamBlob": "bcc1ada4baff64449c94fae144f40ffa73e54a56",
+    "actualBlob": "bcc1ada4baff64449c94fae144f40ffa73e54a56",
+    "status": "Unchanged"
+  },
+  {
+    "path": "Assets/ML-Agents/Examples/SharedAssets/Prefabs/Targets/DynamicTarget.prefab",
+    "upstreamBlob": "df9838fe43e87a757d8b516d087e65af70fa2b1d",
+    "actualBlob": "df9838fe43e87a757d8b516d087e65af70fa2b1d",
+    "status": "Unchanged"
+  },
+  {
+    "path": "Assets/ML-Agents/Examples/SharedAssets/Prefabs/Targets/DynamicTarget.prefab.meta",
+    "upstreamBlob": "b6598013d3a4ae75c44e9f033a4bc097f3a1bea3",
+    "actualBlob": "b6598013d3a4ae75c44e9f033a4bc097f3a1bea3",
+    "status": "Unchanged"
+  },
+  {
+    "path": "Assets/ML-Agents/Examples/SharedAssets/Prefabs/Targets/StaticTarget.prefab",
+    "upstreamBlob": "b0bcb1e4642d60e4b0a3e4eaa7a85f743b6ce5f3",
+    "actualBlob": "b0bcb1e4642d60e4b0a3e4eaa7a85f743b6ce5f3",
+    "status": "Unchanged"
+  },
+  {
+    "path": "Assets/ML-Agents/Examples/SharedAssets/Prefabs/Targets/StaticTarget.prefab.meta",
+    "upstreamBlob": "50c13fef2e7055977ba765076c823ae40a71a15d",
+    "actualBlob": "50c13fef2e7055977ba765076c823ae40a71a15d",
+    "status": "Unchanged"
+  },
+  {
+    "path": "Assets/ML-Agents/Examples/SharedAssets/Scripts.meta",
+    "upstreamBlob": "df15e99af99e3b3c10234f1e40f5f7f6c27b0043",
+    "actualBlob": "df15e99af99e3b3c10234f1e40f5f7f6c27b0043",
+    "status": "Unchanged"
+  },
+  {
+    "path": "Assets/ML-Agents/Examples/SharedAssets/Scripts/AdjustTrainingTimescale.cs",
+    "upstreamBlob": "e111353c99d36a69fc90c1b6a1eb96a2ee8fd0c5",
+    "actualBlob": "e111353c99d36a69fc90c1b6a1eb96a2ee8fd0c5",
+    "status": "Unchanged"
+  },
+  {
+    "path": "Assets/ML-Agents/Examples/SharedAssets/Scripts/AdjustTrainingTimescale.cs.meta",
+    "upstreamBlob": "ed6469dcb4e3d432b5ee5b1fe869bb201db74c3f",
+    "actualBlob": "ed6469dcb4e3d432b5ee5b1fe869bb201db74c3f",
+    "status": "Unchanged"
+  },
+  {
+    "path": "Assets/ML-Agents/Examples/SharedAssets/Scripts/Area.cs",
+    "upstreamBlob": "65bc08acdac9f67b05921a9718943913e168d324",
+    "actualBlob": "65bc08acdac9f67b05921a9718943913e168d324",
+    "status": "Unchanged"
+  },
+  {
+    "path": "Assets/ML-Agents/Examples/SharedAssets/Scripts/Area.cs.meta",
+    "upstreamBlob": "b08c7db438d23798bd8137cee8f352fe4fee9d92",
+    "actualBlob": "b08c7db438d23798bd8137cee8f352fe4fee9d92",
+    "status": "Unchanged"
+  },
+  {
+    "path": "Assets/ML-Agents/Examples/SharedAssets/Scripts/CameraFollow.cs",
+    "upstreamBlob": "d387223c67801df97d2d96a19e13f71310117fa1",
+    "actualBlob": "d387223c67801df97d2d96a19e13f71310117fa1",
+    "status": "Unchanged"
+  },
+  {
+    "path": "Assets/ML-Agents/Examples/SharedAssets/Scripts/CameraFollow.cs.meta",
+    "upstreamBlob": "cd6bf5139e4aaff290779f5da641a00d0759622f",
+    "actualBlob": "cd6bf5139e4aaff290779f5da641a00d0759622f",
+    "status": "Unchanged"
+  },
+  {
+    "path": "Assets/ML-Agents/Examples/SharedAssets/Scripts/CollisionCallbacks.cs",
+    "upstreamBlob": "c9a26bfc8cdcbf62f7ef80fa72fcda5da94b7fd9",
+    "actualBlob": "c9a26bfc8cdcbf62f7ef80fa72fcda5da94b7fd9",
+    "status": "Unchanged"
+  },
+  {
+    "path": "Assets/ML-Agents/Examples/SharedAssets/Scripts/CollisionCallbacks.cs.meta",
+    "upstreamBlob": "c9219d2c741ac9f0bd40c5afb8aece7e7e898eb4",
+    "actualBlob": "c9219d2c741ac9f0bd40c5afb8aece7e7e898eb4",
+    "status": "Unchanged"
+  },
+  {
+    "path": "Assets/ML-Agents/Examples/SharedAssets/Scripts/DirectionIndicator.cs",
+    "upstreamBlob": "fe6a07f0c799b43108b4b84597cf0eb93b177ff1",
+    "actualBlob": "fe6a07f0c799b43108b4b84597cf0eb93b177ff1",
+    "status": "Unchanged"
+  },
+  {
+    "path": "Assets/ML-Agents/Examples/SharedAssets/Scripts/DirectionIndicator.cs.meta",
+    "upstreamBlob": "7d3b7674caacfc9187a87cc9be8cc755f00bba0d",
+    "actualBlob": "7d3b7674caacfc9187a87cc9be8cc755f00bba0d",
+    "status": "Unchanged"
+  },
+  {
+    "path": "Assets/ML-Agents/Examples/SharedAssets/Scripts/FlyCamera.cs",
+    "upstreamBlob": "8fe3fd0cdd3a52c20e6438209f596248b064e2e5",
+    "actualBlob": "8fe3fd0cdd3a52c20e6438209f596248b064e2e5",
+    "status": "Unchanged"
+  },
+  {
+    "path": "Assets/ML-Agents/Examples/SharedAssets/Scripts/FlyCamera.cs.meta",
+    "upstreamBlob": "31dd4804738369984615a2817da1c9060d8222be",
+    "actualBlob": "31dd4804738369984615a2817da1c9060d8222be",
+    "status": "Unchanged"
+  },
+  {
+    "path": "Assets/ML-Agents/Examples/SharedAssets/Scripts/GroundContact.cs",
+    "upstreamBlob": "785d3579814f70c1866c403b375d56fbd74f56aa",
+    "actualBlob": "785d3579814f70c1866c403b375d56fbd74f56aa",
+    "status": "Unchanged"
+  },
+  {
+    "path": "Assets/ML-Agents/Examples/SharedAssets/Scripts/GroundContact.cs.meta",
+    "upstreamBlob": "d0857933f277ead547fdf382b938b899b06cf15d",
+    "actualBlob": "d0857933f277ead547fdf382b938b899b06cf15d",
+    "status": "Unchanged"
+  },
+  {
+    "path": "Assets/ML-Agents/Examples/SharedAssets/Scripts/JointDriveController.cs",
+    "upstreamBlob": "feebeb04e04fc6b4617f81f433d72986502b0028",
+    "actualBlob": "feebeb04e04fc6b4617f81f433d72986502b0028",
+    "status": "Unchanged"
+  },
+  {
+    "path": "Assets/ML-Agents/Examples/SharedAssets/Scripts/JointDriveController.cs.meta",
+    "upstreamBlob": "03c214aea118d6cbd72b40d0693fefab5d6ca22b",
+    "actualBlob": "03c214aea118d6cbd72b40d0693fefab5d6ca22b",
+    "status": "Unchanged"
+  },
+  {
+    "path": "Assets/ML-Agents/Examples/SharedAssets/Scripts/ModelCarousel.cs",
+    "upstreamBlob": "e1694558831e02ce4ef15d901a4187d3f0c5cc16",
+    "status": "Excluded unused ModelCarousel helper"
+  },
+  {
+    "path": "Assets/ML-Agents/Examples/SharedAssets/Scripts/ModelCarousel.cs.meta",
+    "upstreamBlob": "affb030bc91dfa120d895c34838a1c1dc52c6e74",
+    "status": "Excluded unused ModelCarousel helper"
+  },
+  {
+    "path": "Assets/ML-Agents/Examples/SharedAssets/Scripts/ModelOverrider.cs",
+    "upstreamBlob": "e6e4fb4caf120d9f9dc7d9a3a28f656ed9923bd2",
+    "actualBlob": "e6e4fb4caf120d9f9dc7d9a3a28f656ed9923bd2",
+    "status": "Unchanged"
+  },
+  {
+    "path": "Assets/ML-Agents/Examples/SharedAssets/Scripts/ModelOverrider.cs.meta",
+    "upstreamBlob": "91271a061762de327d609ee486f8f1e114d2c218",
+    "actualBlob": "91271a061762de327d609ee486f8f1e114d2c218",
+    "status": "Unchanged"
+  },
+  {
+    "path": "Assets/ML-Agents/Examples/SharedAssets/Scripts/Monitor.cs",
+    "upstreamBlob": "73e7c34d23bf2046da654205ffd3f20a79c152cf",
+    "actualBlob": "73e7c34d23bf2046da654205ffd3f20a79c152cf",
+    "status": "Unchanged"
+  },
+  {
+    "path": "Assets/ML-Agents/Examples/SharedAssets/Scripts/Monitor.cs.meta",
+    "upstreamBlob": "e10bd36d988600b2f33bcdf164e1d448a75f1fca",
+    "actualBlob": "e10bd36d988600b2f33bcdf164e1d448a75f1fca",
+    "status": "Unchanged"
+  },
+  {
+    "path": "Assets/ML-Agents/Examples/SharedAssets/Scripts/OrientationCubeController.cs",
+    "upstreamBlob": "b257b3021590d05c2cd9200e9a93f6b67b5a7462",
+    "actualBlob": "b257b3021590d05c2cd9200e9a93f6b67b5a7462",
+    "status": "Unchanged"
+  },
+  {
+    "path": "Assets/ML-Agents/Examples/SharedAssets/Scripts/OrientationCubeController.cs.meta",
+    "upstreamBlob": "9fb2a07facb9b4241deba897f178cf6ce4422532",
+    "actualBlob": "9fb2a07facb9b4241deba897f178cf6ce4422532",
+    "status": "Unchanged"
+  },
+  {
+    "path": "Assets/ML-Agents/Examples/SharedAssets/Scripts/ProjectSettingsOverrides.cs",
+    "upstreamBlob": "9b77251e6500d831728ae8a52ad3664927bd6844",
+    "actualBlob": "9b77251e6500d831728ae8a52ad3664927bd6844",
+    "status": "Unchanged"
+  },
+  {
+    "path": "Assets/ML-Agents/Examples/SharedAssets/Scripts/ProjectSettingsOverrides.cs.meta",
+    "upstreamBlob": "9dbadc5b82f09ea3b77643e265d4b13a77acd3f1",
+    "actualBlob": "9dbadc5b82f09ea3b77643e265d4b13a77acd3f1",
+    "status": "Unchanged"
+  },
+  {
+    "path": "Assets/ML-Agents/Examples/SharedAssets/Scripts/SensorBase.cs",
+    "upstreamBlob": "31bc7c8556328408cd9b48f6a963fc7c93d21f84",
+    "actualBlob": "31bc7c8556328408cd9b48f6a963fc7c93d21f84",
+    "status": "Unchanged"
+  },
+  {
+    "path": "Assets/ML-Agents/Examples/SharedAssets/Scripts/SensorBase.cs.meta",
+    "upstreamBlob": "af6783dbf6e1a490f85b2e40ebeed9e412dc4847",
+    "actualBlob": "af6783dbf6e1a490f85b2e40ebeed9e412dc4847",
+    "status": "Unchanged"
+  },
+  {
+    "path": "Assets/ML-Agents/Examples/SharedAssets/Scripts/TargetContact.cs",
+    "upstreamBlob": "fa4580f40bb56031b0ec3c9281482e1f81f41487",
+    "actualBlob": "fa4580f40bb56031b0ec3c9281482e1f81f41487",
+    "status": "Unchanged"
+  },
+  {
+    "path": "Assets/ML-Agents/Examples/SharedAssets/Scripts/TargetContact.cs.meta",
+    "upstreamBlob": "02b1fe71b177324145a64f5ae33f6a5f65de6c3b",
+    "actualBlob": "02b1fe71b177324145a64f5ae33f6a5f65de6c3b",
+    "status": "Unchanged"
+  },
+  {
+    "path": "Assets/ML-Agents/Examples/SharedAssets/Scripts/TargetController.cs",
+    "upstreamBlob": "e2b2c627788e94092f20c1463ad27f22695b59da",
+    "actualBlob": "e2b2c627788e94092f20c1463ad27f22695b59da",
+    "status": "Unchanged"
+  },
+  {
+    "path": "Assets/ML-Agents/Examples/SharedAssets/Scripts/TargetController.cs.meta",
+    "upstreamBlob": "439d4c10ea09f2711db1ac8bb23fcde7ac1f8050",
+    "actualBlob": "439d4c10ea09f2711db1ac8bb23fcde7ac1f8050",
+    "status": "Unchanged"
+  }
+]

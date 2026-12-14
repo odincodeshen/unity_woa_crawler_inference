@@ -1,0 +1,53 @@
+using UnityEngine;
+using Unity.MLAgentsExamples;
+namespace WoARobotics {
+ [RequireComponent(typeof(CrawlerEpisodeController))]
+ public sealed class CrawlerViewer : MonoBehaviour {
+  Camera view; CrawlerPanel panel;
+  public CrawlerPolicyInfo Policy {get; private set;}
+  bool snap=true,dragging;Vector3 lastMouse;
+  float yaw=225,pitch=24,distance=12;
+  public float CameraYaw => yaw;
+  public float CameraPitch => pitch;
+  public float CameraDistance => distance;
+  float UIScale => Mathf.Max(.01f, Mathf.Min(Screen.width/1180f,Screen.height/800f));
+  Rect CameraPanel => new Rect(Screen.width/UIScale-420,Screen.height/UIScale-137,400,119);
+  public void Orbit(float horizontal,float vertical){if(!float.IsFinite(horizontal)||!float.IsFinite(vertical))return;yaw=Mathf.Repeat(yaw+horizontal,360);pitch=Mathf.Clamp(pitch+vertical,10,80);snap=true;}
+  public void Zoom(float amount){if(!float.IsFinite(amount))return;distance=Mathf.Clamp(distance+amount,6,35);snap=true;}
+  public void ResetView(){yaw=225;pitch=24;distance=12;snap=true;}
+  public CrawlerEpisodeController Episodes => GetComponent<CrawlerEpisodeController>();
+  public CrawlerAgent SelectedAgent => Episodes.Agent;
+  public bool IsChecking => CrawlerVerification.Active&&CrawlerVerification.Active.IsRunning;
+  void ResizeView(){
+   if(!view)return;
+   float edge=440f*UIScale/Mathf.Max(1,Screen.width);
+   var area=new Rect(edge,0,1-edge,1);
+   if(view.rect!=area)view.rect=area;
+  }
+  void Start(){view=Camera.main;if(!view)view=FindAnyObjectByType<Camera>();if(view){var fly=view.GetComponent<FlyCamera>();if(fly)fly.enabled=false;view.fieldOfView=45;ResizeView();Policy=new CrawlerPolicyInfo(SelectedAgent);}}
+  public void TogglePause(){if(!IsChecking)Episodes.TogglePause();}
+  public void NextEpisode(){if(!IsChecking){Episodes.NextEpisode();snap=true;}}
+  public void StopEpisode(){if(!IsChecking)Episodes.StopEpisode();}
+  public void RunCheck(){if(!IsChecking&&Episodes.Ready)CrawlerVerification.BeginFromUI();}
+  void Update(){
+   ResizeView();
+   if(Input.GetKeyDown(KeyCode.Escape))Application.Quit();if(Input.GetKeyDown(KeyCode.N))NextEpisode();if(Input.GetKeyDown(KeyCode.P))TogglePause();if(Input.GetKeyDown(KeyCode.V))ResetView();
+   var mouse=Input.mousePosition;var guiMouse=new Vector2(mouse.x/UIScale,(Screen.height-mouse.y)/UIScale);
+   bool overScene=view&&view.pixelRect.Contains(mouse)&&!CameraPanel.Contains(guiMouse);
+   if(Input.GetMouseButtonDown(1)){dragging=overScene;lastMouse=mouse;}
+   if(Input.GetMouseButton(1)&&dragging){var delta=mouse-lastMouse;Orbit(delta.x*.25f,delta.y*.2f);lastMouse=mouse;}
+   if(Input.GetMouseButtonUp(1))dragging=false;
+   if(overScene&&Input.mouseScrollDelta.y!=0)Zoom(-Input.mouseScrollDelta.y*2);
+  }
+  void LateUpdate(){if(!SelectedAgent||!view)return;Vector3 center=SelectedAgent.body.position+Vector3.up*.3f;float a=yaw*Mathf.Deg2Rad,p=pitch*Mathf.Deg2Rad;Vector3 goal=center+distance*new Vector3(Mathf.Sin(a)*Mathf.Cos(p),Mathf.Sin(p),Mathf.Cos(a)*Mathf.Cos(p));view.transform.position=snap?goal:Vector3.Lerp(view.transform.position,goal,1-Mathf.Exp(-7*Time.unscaledDeltaTime));snap=false;view.transform.LookAt(SelectedAgent.body.position+Vector3.up*.3f);}
+  void OnGUI(){
+   if(panel==null)panel=new CrawlerPanel(this);
+   var saved=GUI.matrix;
+   float scale=UIScale;
+   try{
+    GUI.matrix=Matrix4x4.Scale(new Vector3(scale,scale,1));
+    panel.Draw(Screen.height/scale, CameraPanel);
+   }finally{GUI.matrix=saved;}
+  }
+ }
+}
