@@ -75,7 +75,42 @@ namespace WoARobotics
             }
         }
 
-        public void Draw(float height, Rect camera)
+        float spacing = 25, bearing;
+        static readonly int[] Presets = { 10, 25, 40, 60 };
+
+        void DrawRoute(Rect r, bool locked)
+        {
+            Fill(r, Background);
+            float x = r.x + 14, y = r.y + 6;
+            Label(x, y, 104, 32, "ROUTE SETUP", 15, Mint, TextAnchor.MiddleLeft, true);
+            if (viewer.ShowSetup && Press(new Rect(x + 110, y, 84, 32), "Random", !locked))
+            {
+                viewer.Episodes.StartRandom();
+                viewer.ResetView();
+                viewer.ShowSetup = false;
+            }
+            if (Press(new Rect(x + 200, y, 100, 32), viewer.ShowSetup ? "Hide" : "Edit route"))
+                viewer.ShowSetup = !viewer.ShowSetup;
+            if (!viewer.ShowSetup) return;
+            Label(x, y + 37, 300, 24, $"Distance per leg     {spacing:F0} units", 16, White);
+            bool enabled = GUI.enabled;
+            GUI.enabled = enabled && !locked;
+            spacing = Mathf.Round(GUI.HorizontalSlider(new Rect(x, y + 65, 300, 18), spacing, 10, 60));
+            GUI.enabled = enabled;
+            for (int i = 0; i < Presets.Length; i++)
+                if (Press(new Rect(x + i * 76, y + 86, 72, 28), Presets[i].ToString(), !locked, spacing == Presets[i]))
+                    spacing = Presets[i];
+            Label(x, y + 119, 300, 24, $"Bearing   {bearing:F0}°     (0° +Z, 90° +X)", 16, White);
+            GUI.enabled = enabled && !locked;
+            bearing = Mathf.Round(GUI.HorizontalSlider(new Rect(x, y + 147, 300, 18), bearing, 0, 359));
+            GUI.enabled = enabled;
+            if (Press(new Rect(x, y + 175, 144, 40), "Start single", !locked))
+                viewer.StartRoute(false, spacing, bearing);
+            if (Press(new Rect(x + 152, y + 175, 148, 40), "Start 5 targets", !locked, true))
+                viewer.StartRoute(true, spacing, bearing);
+        }
+
+        public void Draw(float height, Rect camera, Rect route)
         {
             var e = viewer.Episodes;
             Fill(new Rect(0, 0, 440, height), Background);
@@ -107,28 +142,39 @@ namespace WoARobotics
             Color accent = state == "FAILED" || state == "TIMEOUT" ? Amber : Mint;
             Label(20, 303, 210, 35, "Episode " + e.Current.number, 22, White, TextAnchor.MiddleLeft, true);
             Label(226, 303, 194, 35, state, 17, accent, TextAnchor.MiddleRight, true);
-            float distance = Vector3.Distance(e.Agent.body.position, e.Target.position);
-            Label(20, 340, 216, 29, $"Goal distance   {distance:F1} units", 16, White);
             var check = CrawlerVerification.Active;
             bool measured = locked || (check && check.Report.episodeNumber == e.Current.number);
-            Label(221, 340, 199, 29, $"Time   {e.Elapsed:F1} / {(measured ? 20 : 30)} s", 16, White, TextAnchor.MiddleRight);
-            string hint = e.Running ? "Reach the green cube. Only lower legs may touch the floor." : e.Current.reason;
-            Label(20, 370, 400, 57, hint, 16, Soft);
+            var run = e.Current;
+            Label(20, 337, 195, 27, $"To goal   {e.Remaining:F1} units", 16, White);
+            Label(211, 337, 209, 27, $"Path   {run.travelled:F1} units", 16, Blue, TextAnchor.MiddleRight);
+            Label(20, 364, 195, 27, $"Speed   {e.Speed:F1} units/s", 16, White);
+            Label(211, 364, 209, 27, $"Efficiency   {run.efficiency:P0}", 16, White, TextAnchor.MiddleRight);
+            Label(20, 393, 157, 28, $"Reached   {run.reached} / {run.goalCount}", 17, Mint, TextAnchor.MiddleLeft, true);
+            Label(177, 393, 243, 28, $"Leg  {e.LegElapsed:F1}/{(measured ? 20 : 30)} s    Total  {e.Elapsed:F1} s", 15, Soft, TextAnchor.MiddleRight);
             if (Press(new Rect(20, 433, 195, 39), paused ? "Resume (P)" : "Pause (P)", e.Running && !locked)) viewer.TogglePause();
             if (Press(new Rect(225, 433, 195, 39), "Stop episode", e.Running && !locked)) viewer.StopEpisode();
-            if (Press(new Rect(20, 481, 400, 43), "Next episode (N)", !e.Running && !locked, true)) viewer.NextEpisode();
-            Label(20, 531, 400, 40, $"Goals  {e.Session.successes}      Failures / timeouts  {e.Session.failures}      Resets  {e.Session.explicitResets}", 15, Soft);
-            Fill(new Rect(16, 580, 408, 168), Card);
+            if (Press(new Rect(20, 481, 400, 43), run.spacing > 0 ? "Repeat route (N)" : "Next episode (N)", !e.Running && !locked, true)) viewer.NextEpisode();
+            string hint = !e.Running ? run.reason : run.goalCount == 5
+                ? "Touch five green cubes in sequence. Each leg has 30 seconds."
+                : "Reach the green cube. Only lower legs may touch the floor.";
+            Label(20, 525, 400, 43, hint, 15, Soft);
+            Label(20, 567, 400, 26, $"Wins  {e.Session.successes}     Failures / timeouts  {e.Session.failures}     Resets  {e.Session.explicitResets}", 14, Soft);
+            Fill(new Rect(16, 598, 408, 150), Card);
             string result = !check ? "READY" : locked ? "CHECKING" : check.Report.result;
-            Label(33, 590, 245, 26, "WALKING CHECK", 14, Soft, TextAnchor.MiddleLeft, true);
-            Label(264, 590, 140, 26, result, 15, result == "FAIL" ? Amber : Mint, TextAnchor.MiddleRight, true);
+            Label(33, 601, 245, 26, "WALKING CHECK", 14, Soft, TextAnchor.MiddleLeft, true);
+            Label(264, 601, 140, 26, result, 15, result == "FAIL" ? Amber : Mint, TextAnchor.MiddleRight, true);
             string summary = !check ? "Start a separate episode to check stable walking. Reaching the goal is optional."
                 : locked ? $"Measuring motion and posture for up to 20 s.\n{check.Report.simulatedSeconds:F1} simulated seconds elapsed."
                 : result == "PASS" ? $"Episode {check.Report.episodeNumber} passed the walking check. Goal outcome: {check.Report.episodeOutcome}."
                 : $"Episode {check.Report.episodeNumber} failed. Check the report for details.";
-            Label(33, 616, 374, 66, summary, 16, White);
+            Label(33, 626, 374, 60, summary, 16, White);
             if (Press(new Rect(33, 690, 374, 42), "Validate episode (up to 20 s)", !locked)) viewer.RunCheck();
-            Label(21, 754, 399, 36, "Next episode reuses the same policy.   Esc to quit", 15, Soft);
+            Fill(new Rect(21, 771, 27, 3), Blue);
+            Label(55, 754, 98, 36, "Actual path", 15, Blue);
+            for (int i = 0; i < 3; i++) Fill(new Rect(158 + i * 10, 771, 6, 3), Mint);
+            Label(193, 754, 120, 36, "Direct path", 15, Mint);
+            Label(320, 754, 100, 36, "Esc to quit", 15, Soft, TextAnchor.MiddleRight);
+            DrawRoute(route, locked);
 
             DrawCamera(camera);
         }
@@ -144,7 +190,9 @@ namespace WoARobotics
             if (Press(new Rect(x, y + 39, 120, 32), "Zoom +")) viewer.Zoom(-2);
             if (Press(new Rect(x + 128, y + 39, 120, 32), "Zoom -")) viewer.Zoom(2);
             if (Press(new Rect(x + 256, y + 39, 120, 32), "Reset view (V)")) viewer.ResetView();
-            Label(x, y + 74, 376, 27, "Right-drag to orbit    /    Scroll to zoom", 15, Soft, TextAnchor.MiddleCenter);
+            if (Press(new Rect(x, y + 77, 144, 29), viewer.Overview ? "Follow (M)" : "Overview (M)"))
+                viewer.ToggleOverview();
+            Label(x + 152, y + 77, 224, 29, "Right-drag to orbit / Scroll", 15, Soft, TextAnchor.MiddleRight);
         }
     }
 }

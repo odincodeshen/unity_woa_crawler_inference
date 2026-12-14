@@ -2,12 +2,12 @@
 param(
     [string]$Player = (Join-Path (Split-Path $PSScriptRoot -Parent) 'Build-Crawler-ARM64\CrawlerTutorial.exe'),
     [string]$ResultsRoot = (Join-Path (Split-Path $PSScriptRoot -Parent) 'TestResults\Crawler'),
-    [ValidateSet('walking','viewer','batch','ground')][string]$Mode = 'walking',
+    [ValidateSet('walking','viewer','batch','ground','route')][string]$Mode = 'walking',
     [switch]$Capture
 )
 
 $ErrorActionPreference = 'Stop'
-if ($Capture -and $Mode -in 'batch','ground') { throw 'Use walking or viewer for a scene capture.' }
+if ($Capture -and $Mode -in 'batch','ground') { throw 'Use walking, route or viewer for a scene capture.' }
 
 $Player = (Resolve-Path -LiteralPath $Player).Path
 $bytes = [IO.File]::ReadAllBytes($Player)
@@ -28,6 +28,9 @@ $scene = Join-Path $run 'scene.png'
 $flags = "-batchmode -run-id $runId " + ('-logFile "{0}"' -f $log)
 if ($Mode -eq 'batch') {
     $flags += ' -crawler-batch-selftest -batch-report "{0}"' -f $batchReport
+} elseif ($Mode -eq 'route') {
+    $flags += ' -crawler-route-selftest -report "{0}"' -f $report
+    if ($Capture) { $flags += ' -capture "{0}"' -f $scene }
 } else {
     $flags += ' -report "{0}" -trace "{1}"' -f $report,$trace
     if ($Mode -eq 'viewer') {
@@ -60,6 +63,17 @@ function Read-CrawlerTestReport([string]$Path, [string]$Expected, [string]$Marke
         throw "Inconsistent report or missing completion marker. Inspect $Path"
     }
     return $record
+}
+
+if ($Mode -eq 'route') {
+    $r = Read-CrawlerTestReport $report 'PASS' 'CRAWLER_ROUTE_PASS'
+    if ($r.architecture -ne 'Arm64' -or $r.single.reached -ne 1 -or $r.challenge.reached -ne 5 -or
+        $r.sdkAtStart -ne $r.sdkAtFinish -or $r.challenge.unexpectedResets -ne 0) {
+        throw "Route checks failed. Inspect $report"
+    }
+    if ($Capture -and (Get-Item -LiteralPath $scene).Length -eq 0) { throw 'Missing route capture.' }
+    Write-Output "ARM64 routes PASS. 60 units and 5 x 25 units. No resets between goals."
+    return
 }
 
 if ($Mode -eq 'batch') {

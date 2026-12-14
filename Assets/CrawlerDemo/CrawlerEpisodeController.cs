@@ -7,6 +7,11 @@ using Unity.MLAgentsExamples;
 
 namespace WoARobotics {
  [Serializable] public class CrawlerEpisodeRecord {
+  public int goalCount, reached;
+  public float spacing, bearing, travelled, efficiency, legSeconds;
+  public Vector3 origin;
+  public List<Vector3> goals=new List<Vector3>();
+  public List<float> contactTimes=new List<float>();
   public int number, sdkEpisodes, unexpectedResets;
   public string outcome, reason, contactedBodyPart, utc;
   public float simulatedSeconds, targetSpeed, goalRadius; public Vector3 initialGoal, finalGoal;
@@ -29,6 +34,14 @@ namespace WoARobotics {
   public CrawlerEpisodeSession Session {get;private set;}
   public string ReportPath {get;private set;}
   int expectedSdkEpisodes; float startTime, previousScale; TargetController goal;
+  CrawlerTrail trail;
+  Vector3 origin;
+  bool advancePending;
+  float spacing,bearing,legStart;
+  int goalCount=1;
+  public float Speed => Running && Time.timeScale>0 ? trail.Speed : 0;
+  public float Remaining => CrawlerTrail.Distance(Agent.body.position,Target.position);
+  public float LegElapsed => Running ? Mathf.Max(0,Time.time-legStart) : Current.legSeconds;
   public int EpisodeNumber => Session.episodes.Count+1;
   public float Elapsed => Running?Time.time-startTime:(Current==null?0:Current.simulatedSeconds);
   // This application exclusively runs a local policy, including in the Editor.
@@ -64,6 +77,7 @@ namespace WoARobotics {
    if(!Target)throw new InvalidOperationException("Crawler goal missing");
    goal=Target.GetComponent<TargetController>();goal.respawnIfTouched=false;goal.respawnIfFallsOffPlatform=false;
    goal.onCollisionEnterEvent.AddListener(GoalCollision);
+   trail=new CrawlerTrail(transform);
    PlaceGoal();Ready=true;StartRecord();
   }
   void PlaceGoal(){
@@ -75,36 +89,90 @@ namespace WoARobotics {
    Physics.SyncTransforms();
   }
   void StartRecord(){
-   Current=new CrawlerEpisodeRecord{number=EpisodeNumber,outcome="RUNNING",utc=DateTime.UtcNow.ToString("o"),targetSpeed=Agent.TargetWalkingSpeed,goalRadius=goal.spawnRadius,initialGoal=Target.position};
-   expectedSdkEpisodes=Agent.CompletedEpisodes;startTime=Time.time;Running=true;Time.timeScale=1;Debug.Log("CRAWLER_EPISODE_START goal="+Target.position+" radius="+goal.spawnRadius+" environment="+Agent.transform.root.name);
+   Current=new CrawlerEpisodeRecord{number=EpisodeNumber,outcome="RUNNING",utc=DateTime.UtcNow.ToString("o"),targetSpeed=Agent.TargetWalkingSpeed,goalRadius=spacing>0?spacing:goal.spawnRadius,initialGoal=Target.position};
+   Current.goalCount=goalCount;Current.spacing=spacing;Current.bearing=bearing;
+   Current.origin=Agent.body.position;
+   Current.goals.Add(Target.position);
+   advancePending=false;
+   legStart=Time.time;
+   trail.Reset(Current.origin,Target.position);
+   expectedSdkEpisodes=Agent.CompletedEpisodes;startTime=Time.time;Running=true;Time.timeScale=1;Debug.Log("CRAWLER_EPISODE_START goal="+Target.position+" radius="+Current.goalRadius+" environment="+Agent.transform.root.name);
   }
   public void NextEpisode(){if(!Ready||Running||Checking)return;ResetAndStart();}
   void ResetAndStart(){
    Session.explicitResets++;Agent.EndEpisode();
-   PlaceGoal();StartRecord();Save();
+   if(spacing>0){
+    origin=Agent.body.position;
+    Agent.TargetWalkingSpeed=9;
+    PlaceStation(0);
+   }else PlaceGoal();
+   StartRecord();Save();
+  }
+  public void StartRoute(bool five,float distance,float degrees){
+   if(!Ready||Checking||!float.IsFinite(distance)||!float.IsFinite(degrees))return;
+   if(Running)End("STOPPED","Replaced by a new route.","");
+   spacing=Mathf.Clamp(distance,10,60);
+   bearing=Mathf.Repeat(degrees,360);
+   goalCount=five?5:1;
+   ResetAndStart();
+  }
+  void PlaceStation(int index){
+   // A 60 degree chord has the same length as the radius.
+   Vector3 position=origin+Quaternion.Euler(0,bearing+index*60,0)*Vector3.forward*spacing;
+   position.y=1.01f;
+   var rb=Target.GetComponent<Rigidbody>();
+   rb.linearVelocity=rb.angularVelocity=Vector3.zero;
+   rb.position=position;rb.rotation=Quaternion.identity;
+   Target.SetPositionAndRotation(position,Quaternion.identity);
+   Physics.SyncTransforms();
+  }
+  void FixedUpdate(){
+   if(!Running||Agent.CompletedEpisodes!=expectedSdkEpisodes)return;
+   trail.Sample(Current,Agent.body.position,true);
+   if(!advancePending)return;
+   advancePending=false;
+   PlaceStation(Current.reached);
+   Current.goals.Add(Target.position);
+   legStart=Time.fixedTime;
+   trail.Advance(Target.position);
   }
   public void TogglePause(){if(Ready&&Running&&!Checking)Time.timeScale=Time.timeScale==0?1:0;}
-  public void StopEpisode(){if(Ready&&!Checking)End("STOPPED","Stopped. Press Next episode to reset.","");}
+  public void StopEpisode(){if(Ready&&!Checking)End("STOPPED","Stopped. Press N to restart.","");}
+  public void StartRandom(){
+   if(!Ready||Checking)return;
+   if(Running)End("STOPPED","Replaced by a random goal.","");
+   spacing=bearing=0;goalCount=1;
+   ResetAndStart();
+  }
   public void BeginValidation(){
    if(!Ready||Checking)return;
    if(Running)End("STOPPED","A fresh validation episode was requested.","");
-   UnityEngine.Random.InitState(13013);ResetAndStart();Checking=true;
+   UnityEngine.Random.InitState(13013);StartRandom();Checking=true;
   }
   public void CompleteValidation(bool pass){
    Checking=false;
    if(Running)End(pass?"MEASURED":"FAILED",pass?"Walking check complete. See the result below.":"Validation failed. See the walking report.","");
   }
   void GoalCollision(Collision collision){if(collision.transform.IsChildOf(Agent.transform)){Debug.Log("CRAWLER_GOAL_CONTACT goal="+Target.position+" robot="+Agent.body.position+" collider="+collision.transform.name);GoalReached();}}
-  public void GoalReached(){if(Running)End("SUCCESS","The robot touched the green goal.","");}
+  public void GoalReached(){
+   // Multiple legs can report contact during one physics step.
+   if(!Running||advancePending)return;
+   Current.reached++;
+   Current.contactTimes.Add(Elapsed);
+   if(Current.reached==goalCount)End("SUCCESS",goalCount==1?"The robot touched the green goal.":"All five goals reached in one episode.","");
+   else advancePending=true;
+  }
   public void GroundFailure(string part){if(Running)End("FAILED","Ground contact: "+part+". Only lower legs may touch the floor.",part);}
   void Update(){
    if(!Ready||!Running)return;
    int delta=Agent.CompletedEpisodes-expectedSdkEpisodes;
    if(delta>0){Session.unexpectedResets+=delta;Current.unexpectedResets+=delta;End("FAILED","Unexpected SDK episode reset (not requested by Next episode).","");}
-   else if(Elapsed>=30)End("TIMEOUT","30 simulated seconds elapsed without touching the goal.","");
+   else if(!advancePending&&LegElapsed>=30)End("TIMEOUT","No goal contact within 30 seconds on this leg.","");
   }
   void End(string outcome,string reason,string part){
    if(!Running)return;
+   if(Agent.CompletedEpisodes==expectedSdkEpisodes)trail.Sample(Current,Agent.body.position,false);
+   Current.legSeconds=LegElapsed;
    Current.simulatedSeconds=Time.time-startTime;Current.outcome=outcome;Current.reason=reason;Current.contactedBodyPart=part;Current.sdkEpisodes=Agent.CompletedEpisodes;Current.finalGoal=Target.position;
    Running=false;Time.timeScale=0;
    if(outcome=="FAILED"||outcome=="TIMEOUT")Session.failures++;
@@ -113,6 +181,6 @@ namespace WoARobotics {
    Debug.Log("CRAWLER_EPISODE_"+outcome+" episode="+Current.number+" reason="+reason+" report="+ReportPath);
   }
   void Save(){Directory.CreateDirectory(Path.GetDirectoryName(ReportPath));File.WriteAllText(ReportPath,JsonUtility.ToJson(Session,true));}
-  void OnDestroy(){if(goal)goal.onCollisionEnterEvent.RemoveListener(GoalCollision);Time.timeScale=previousScale;if(Active==this)Active=null;}
+  void OnDestroy(){trail?.Dispose();if(goal)goal.onCollisionEnterEvent.RemoveListener(GoalCollision);Time.timeScale=previousScale;if(Active==this)Active=null;}
  }
 }
