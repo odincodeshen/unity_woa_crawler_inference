@@ -1,0 +1,62 @@
+{
+  "runId": "0fdbf9ecdb334a32a7e80c7315e15cd2",
+  "utc": "2026-12-14T12:15:57.7223555Z",
+  "unity": "6000.6.11f1",
+  "processArchitecture": "Arm64",
+  "gpu": "NVIDIA RTX Spark N1X (6144-core Blackwell RTX GPU)",
+  "graphicsApi": "Direct3D12",
+  "actualBackend": "CPU",
+  "result": "PASS",
+  "reason": "Goal reached. CPU inference and walking checks passed.",
+  "inferenceObserved": true,
+  "simulatedSeconds": 5.985162734985352,
+  "realtimeSeconds": 5.97835111618042,
+  "fixedDeltaTime": 0.013329995796084404,
+  "agents": 1,
+  "walkingAgents": 1,
+  "unexpectedResets": 0,
+  "failuresDuringCheck": 0,
+  "requestedResets": 1,
+  "episodeNumber": 2,
+  "episodeOutcome": "SUCCESS",
+  "episodeReason": "The robot touched the green goal.",
+  "contactedBodyPart": "",
+  "episodeReportPath": "%USERPROFILE%/AppData/LocalLow/OdinShen/CrawlerTutorial/CrawlerEpisodes/2a1adc7c8c8947a4970699b8a28ecfd8/episodes.json",
+  "verificationSeed": 13013,
+  "metrics": [
+    {
+      "minimumSolverIterations": 12,
+      "minimumSolverVelocityIterations": 12,
+      "name": "CrawlerBase",
+      "policy": "Unity.MLAgents.Policies.SentisPolicy",
+      "model": "Crawler",
+      "observations": 32,
+      "actions": 20,
+      "joints": 8,
+      "rigidbodies": 9,
+      "dynamicBodies": 9,
+      "samples": 449,
+      "uprightSamples": 449,
+      "footContactSamples": 408,
+      "actionChanges": 90,
+      "episodes": 0,
+      "ignoredJumps": 0,
+      "horizontalPath": 35.70005798339844,
+      "longestEpisodeDisplacement": 34.56905746459961,
+      "uprightFraction": 1.0,
+      "footContactFraction": 0.9086859822273254,
+      "initialTargetSpeed": 14.012913703918457,
+      "walking": true,
+      "initialPosition": {
+        "x": 0.0,
+        "y": 2.6560001373291016,
+        "z": 0.0
+      },
+      "finalPosition": {
+        "x": 12.748299598693848,
+        "y": 1.6697864532470703,
+        "z": 32.132545471191406
+      }
+    }
+  ]
+}

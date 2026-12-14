@@ -1,0 +1,45 @@
+{
+  "runtimeCommit": "83f28fe3d9fcade555baa815e6c17b8ac2b9a091",
+  "sourceTree": "fe66acd4719c6a554eae08dd2b04d5a7fb33bdbb",
+  "unityVersion": "6000.6.11f1",
+  "scope": "Author tests on a single Windows on Arm device, 2026-12-14",
+  "cleanImportSourceFiles": 253,
+  "editorExit": 0,
+  "buildExit": 0,
+  "editorMachine": "0xAA64",
+  "playerMachine": "0xAA64",
+  "unityPlayerDllMachine": "0xAA64",
+  "playerRunId": "5b60dfc61d8144928ec3ea9abf8c07eb",
+  "editorRunId": "0fdbf9ecdb334a32a7e80c7315e15cd2",
+  "viewerRunId": "871f775ecb3e4ccebc70315cdc2710e7",
+  "groundRunId": "dac0372a5c1248e1a150131a87965d95",
+  "batchRunId": "7c3c1924b002403a82cc0afb0afceb3d",
+  "ordinaryEpisodeLimitSeconds": 30,
+  "batchTimeScale": 5,
+  "verifiedFiles": {
+    "binarySha256": {
+      "CrawlerTutorial.exe": "0D9F218B9263754B5C4B9B37EE6C08B7B805949660F0132D51816E1C54BB8063",
+      "UnityPlayer.dll": "700283E33ED71D1E4EF8CF8A053784F1F2F9BD43A8274E8217E35AA70C9B8360",
+      "CrawlerTutorial_Data/Managed/Assembly-CSharp.dll": "2B1BA932736256996618DE0B2A0BE7793C3726C572F94D805E210B8E0D175A40"
+    },
+    "notices": {
+      "LICENSE": "D46DF21B7FEC5E8A14EA796074775EEEECFFBDAE77615F3B407D443B8D3FF65D",
+      "THIRD_PARTY_NOTICES.md": "77032A47B62C23C76A36C0FE07A576038FB08AB296340724DC0A0724AEB473FF",
+      "Unity-ML-Agents-LICENSE.md": "21169A6CD5DE3AF010F89D5BF5E679C0CC33E5AB1163464B6507B3634E3CA6E4",
+      "Unity-ML-Agents-Apache-2.0.txt": "CFC7749B96F63BD31C3C42B5C471BF756814053E847C10F3EB003417BC523D30",
+      "Unity-ML-Agents-UPSTREAM_THIRD_PARTY_NOTICES.md": "BD5AEC8F04F3122AFEE9AEF15CFABE230C620AB0A374887C53BEE31259E2274D",
+      "Unity-ML-Agents-SOURCE.md": "E3D732ABE833FADDCFB1B788399C762DFA8699E3A74D92246FB9F168D10E256E"
+    }
+  },
+  "upstreamFiles": {
+    "status": {
+      "Unchanged": 188,
+      "Unity texture importer upgrade": 2,
+      "Excluded unused ModelCarousel helper": 2
+    },
+    "verifiedBlobs": 190,
+    "model": "DF5DD19F28E89678F96B794E911564C21D0039160E88D99FE04F3939442FFDD7",
+    "license": "CFC7749B96F63BD31C3C42B5C471BF756814053E847C10F3EB003417BC523D30",
+    "notices": "BD5AEC8F04F3122AFEE9AEF15CFABE230C620AB0A374887C53BEE31259E2274D"
+  }
+}

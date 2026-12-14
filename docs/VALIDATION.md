@@ -1,0 +1,46 @@
+# Validate Crawler on Windows on Arm
+
+Open this Unity project with the ARM64 Editor **6000.6.11f1** and Windows ARM64 Mono Player support. Unity restores the package versions in `Packages/packages-lock.json`. The scene uses the bundled pretrained Crawler policy and runs inference locally.
+
+## Interactive check
+
+1. Select **Tools > Crawler > Open Crawler**, then press **Play**. One robot starts walking toward the green cube.
+2. Watch the model, worker backend, process architecture, observation and action counts, and joint count. The first 12 bars show the last rotation commands and the last eight show drive strengths. The bars use a display range of âˆ’1 to 1. The panel reads stored actions without changing the controller.
+3. Use **P** to pause, right-drag to orbit, scroll to zoom and **V** to restore the camera. When the robot touches the target, falls or runs out of time, the simulation freezes. Press **N** to run a new episode with the same weights.
+4. **Validate episode** starts a separate measurement for up to 20 simulated seconds. It stops early if the robot reaches the goal or fails. The walking result is labeled with the measured episode number. A normal goal attempt has a 30-second limit.
+5. Stop Play Mode, select **Tools > Crawler > Build ARM64**, and run `Build-Crawler-ARM64/CrawlerTutorial.exe`. Keep the runtime files and notices with the EXE. The generated folder ending in `_BackUpThisFolder_ButDontShipItWithYourGame` is for local backup only.
+
+The default interactive data directory is `%USERPROFILE%\AppData\LocalLow\OdinShen\CrawlerTutorial`. Find session records under `CrawlerEpisodes` and walking checks under `CrawlerReports`. Each check uses a new run ID.
+
+## Repeat the Player checks
+
+Run these separately in PowerShell at the project root after building. The script writes each run to its own directory under `TestResults\Crawler` and prints the path. The optional `-Capture` flag saves a camera render of the 3D scene only.
+
+```powershell
+.\Scripts\Verify-Crawler.ps1 -Mode walking -Capture
+.\Scripts\Verify-Crawler.ps1 -Mode viewer
+.\Scripts\Verify-Crawler.ps1 -Mode ground
+.\Scripts\Verify-Crawler.ps1 -Mode batch
+```
+
+The script checks ARM64 executable headers, run IDs, fresh JSON, completion markers and exit codes. The ground fixture expects the Player to exit with code 1 and report the body part that contacted the synthetic ground. A successful negative test leaves a FAIL simulation report.
+
+## Recorded results
+
+The author tested runtime commit `83f28fe3d9fcade555baa815e6c17b8ac2b9a091` on one Windows on Arm device on 2026-12-14. See [build, dependency and run identifiers](evidence/validation.json). The model, library and notice hashes identify the tested inputs and outputs.
+
+| Test | Observation |
+|---|---|
+| [Editor Play Mode](evidence/editor.json) | Clean Git source export without a project Library. The Editor test invoked the open-scene menu and started the walking check in Play Mode. Arm64, CPU and SUCCESS. |
+| [Standalone Player](evidence/walking.json) | Arm64 process, CPU worker, changing actions, one qualifying walker and goal contact. Editor, EXE and UnityPlayer.dll have ARM64 machine type AA64. |
+| [Viewer](evidence/viewer.json) | 27 programmatic checks of state, controls, camera motion, policy data and results. The control test injects a goal event and a physical collision. Its [separate walking check](evidence/viewer-walking.json) uses the model. |
+| [Ground fixture](evidence/ground.json) | Physical contact on leg1 produced FAILED, exit 1 and no unexpected reset. |
+| [Batch](evidence/batch.json) | 40 consecutive episodes at 5Ã— simulated time. 39 goals, one timeout on episode 13, 40 qualifying walks, zero ground failures and zero unexpected resets. Each result remained frozen for four frames before the test requested the next episode. |
+
+**Inference** requires the selected agent's CPU worker and changing actions from the pretrained policy. The worker lookup depends on ML-Agents 4.2.0 internals. An unavailable worker is reported as Unknown. The standalone walking check requires 32 vector observations, 20 continuous actions, eight configurable joints and nine dynamic bodies with at least 12 position and 12 velocity solver iterations.
+
+**Walking** requires at least three world units of horizontal path and displacement, at least 70% upright samples, at least 20% foot-contact samples and at least 20 samples with changed action values. The measured episode must stay free of failures and unexpected resets. **SUCCESS** records goal contact. A Crawler can pass the motion criteria and still time out before reaching the target.
+
+The accelerated run logged one Unity allocation-lifetime warning (age eight frames, limit four). Its cause is unresolved. The run completed without a recorded reset or ground failure. These results demonstrate behavior on the tested device. They do not establish a success rate across devices or a performance comparison.
+
+The viewer checks call controller methods. Manual mouse interaction and full-window layout review remain open. The JSON files replace local account paths with `%USERPROFILE%`. Raw logs stay outside the project.
