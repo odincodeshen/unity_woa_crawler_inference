@@ -1,0 +1,120 @@
+{
+    "runId": "97e28cc58d574a2f9c100cdf84413bd0",
+    "architecture": "Arm64",
+    "result": "PASS",
+    "reason": "Single goal, five contacts without a reset and clean repeat",
+    "single": {
+        "goalCount": 1,
+        "reached": 1,
+        "spacing": 60.0,
+        "bearing": 90.0,
+        "travelled": 57.912261962890625,
+        "efficiency": 0.9937053918838501,
+        "legSeconds": 9.657576560974121,
+        "origin": {
+            "x": 0.0,
+            "y": 2.6560001373291016,
+            "z": 0.0
+        },
+        "goals": [
+            {
+                "x": 59.999996185302734,
+                "y": 1.0099999904632568,
+                "z": 0.0000035762786865234375
+            }
+        ],
+        "contactTimes": [
+            9.657576560974121
+        ],
+        "number": 4,
+        "sdkEpisodes": 1,
+        "unexpectedResets": 0,
+        "outcome": "SUCCESS",
+        "reason": "The robot touched the green goal.",
+        "contactedBodyPart": "",
+        "utc": "2026-12-14T13:23:23.1023215Z",
+        "simulatedSeconds": 9.657576560974121,
+        "targetSpeed": 9.0,
+        "goalRadius": 60.0,
+        "initialGoal": {
+            "x": 59.999996185302734,
+            "y": 1.0099999904632568,
+            "z": 0.0000035762786865234375
+        },
+        "finalGoal": {
+            "x": 60.00002670288086,
+            "y": 0.9999991655349731,
+            "z": 0.000002050835519185057
+        }
+    },
+    "challenge": {
+        "goalCount": 5,
+        "reached": 5,
+        "spacing": 25.0,
+        "bearing": 0.0,
+        "travelled": 125.07911682128906,
+        "efficiency": 0.9276082515716553,
+        "legSeconds": 4.318918228149414,
+        "origin": {
+            "x": 0.0,
+            "y": 2.6560001373291016,
+            "z": 0.0
+        },
+        "goals": [
+            {
+                "x": 0.0,
+                "y": 1.0099999904632568,
+                "z": 25.0
+            },
+            {
+                "x": 21.650634765625,
+                "y": 1.0099999904632568,
+                "z": 12.5
+            },
+            {
+                "x": 21.650634765625,
+                "y": 1.0099999904632568,
+                "z": -12.50000286102295
+            },
+            {
+                "x": -0.000002185569428547751,
+                "y": 1.0099999904632568,
+                "z": -25.0
+            },
+            {
+                "x": -21.650638580322266,
+                "y": 1.0099999904632568,
+                "z": -12.5
+            }
+        ],
+        "contactTimes": [
+            4.598832130432129,
+            9.650899887084961,
+            13.863180160522461,
+            18.26207733154297,
+            22.59432601928711
+        ],
+        "number": 5,
+        "sdkEpisodes": 2,
+        "unexpectedResets": 0,
+        "outcome": "SUCCESS",
+        "reason": "All five goals reached in one episode.",
+        "contactedBodyPart": "",
+        "utc": "2026-12-14T13:23:25.4665486Z",
+        "simulatedSeconds": 22.59432601928711,
+        "targetSpeed": 9.0,
+        "goalRadius": 25.0,
+        "initialGoal": {
+            "x": 0.0,
+            "y": 1.0099999904632568,
+            "z": 25.0
+        },
+        "finalGoal": {
+            "x": -21.660537719726563,
+            "y": 1.0090816020965576,
+            "z": -12.500099182128906
+        }
+    },
+    "sdkAtStart": 2,
+    "sdkAtFinish": 2
+}

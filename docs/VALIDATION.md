@@ -12,20 +12,43 @@ Open this Unity project with the ARM64 Editor **6000.6.11f1** and Windows ARM64 
 
 The default interactive data directory is `%USERPROFILE%\AppData\LocalLow\OdinShen\CrawlerTutorial`. Find session records under `CrawlerEpisodes` and walking checks under `CrawlerReports`. Each check uses a new run ID.
 
+## Compare routes
+
+In **Route setup**, leave the distance at **25** and the bearing at **0°**. Select **Start 5 targets** and press **M** for an overhead view. The green cube moves to the next station on contact. Watch the robot turn at the first corner and compare the **blue body path** with the **dashed green line** between target centers. Press **M** again to follow the robot.
+
+- **Reached** counts contacts with distinct stations. Each leg allows 30 simulated seconds. The fifth contact completes the episode. An upper leg or body touching the ground ends it early.
+- **To goal** measures horizontal distance from the body center to the cube. A foot can touch the cube while this number is still positive.
+- **Path** adds horizontal body motion at physics steps. **Speed** smooths that motion per simulated second. **Efficiency** divides the sum of straight body displacements per leg by the full body path. The current leg contributes its displacement so far. Turns and detours can reduce the percentage. The green line connects planned goal centers, which can differ from body positions at contact.
+
+Press **N** after the run to repeat the selected course. Use **Edit route** to try **60** and **90°** with **Start single**. The slider accepts 10–60 Unity units with presets at 10, 25, 40 and 60. Bearing runs clockwise from +Z toward +X. In the five-target course, the first goal is one selected distance from the start. Each subsequent goal is 60° farther around that circle, giving equal nominal leg lengths.
+
+Starting a route replaces the current attempt. The custom courses request a walking speed of 9 units per second and keep the same pretrained policy. Initial orientation can vary. **Random** returns to the original randomized goal and speed. **Validate episode** always runs its own seeded walking check.
+
 ## Repeat the Player checks
 
 Run these separately in PowerShell at the project root after building. The script writes each run to its own directory under `TestResults\Crawler` and prints the path. The optional `-Capture` flag saves a camera render of the 3D scene only.
 
 ```powershell
 .\Scripts\Verify-Crawler.ps1 -Mode walking -Capture
+.\Scripts\Verify-Crawler.ps1 -Mode route -Capture
 .\Scripts\Verify-Crawler.ps1 -Mode viewer
 .\Scripts\Verify-Crawler.ps1 -Mode ground
 .\Scripts\Verify-Crawler.ps1 -Mode batch
 ```
 
+The route check verifies placement at 10 and 40 units, runs a 60-unit single goal and a five-station course at 25 units per leg, then checks a clean repeat. It requires actual contact events and an unchanged ML-Agents episode count across the five stations. With `-Capture`, the route check saves the overhead scene as `scene.png`.
+
 The script checks ARM64 executable headers, run IDs, fresh JSON, completion markers and exit codes. The ground fixture expects the Player to exit with code 1 and report the body part that contacted the synthetic ground. A successful negative test leaves a FAIL simulation report.
 
-## Recorded results
+## Route results
+
+On 2026-12-14, the ARM64 Player built from `a44a591` reached the single goal 60 units east of the start in 9.66 simulated seconds. The [five-station trial](evidence/routes.json) completed in 22.59 simulated seconds with 125.08 units of body motion and 92.8% path efficiency. The SDK episode count stayed at 2 throughout that course. These numbers describe one run. The tester accelerated simulation time by a factor of four.
+
+![Overhead view of the blue body path and dashed green target route after five contacts](evidence/routes.png)
+
+Editor Play Mode, ARM64 CPU walking, 27 programmatic viewer checks and the expected ground failure also passed. The separate 40-episode regression recorded 39 goals, one timeout, 40 qualifying walks and zero unexpected resets. The accelerated batch log contains 8 allocation-lifetime warnings. The cause remains unresolved. The route check produced no such warnings.
+
+## Earlier validation results
 
 The author tested runtime commit `83f28fe3d9fcade555baa815e6c17b8ac2b9a091` on one Windows on Arm device on 2026-12-14. See [build, dependency and run identifiers](evidence/validation.json). The model, library and notice hashes identify the tested inputs and outputs.
 
