@@ -1,0 +1,50 @@
+{
+  "unity": "6000.7.1f1",
+  "architecture": "Arm64",
+  "backend": "CPU",
+  "modelSHA256": "DF5DD19F28E89678F96B794E911564C21D0039160E88D99FE04F3939442FFDD7",
+  "editorPlay": "PASS",
+  "playerSHA256": "83944B2D67A9BB1C2556A1B8B7BD508CD3CCC704EA7A784149BBCCD939FCCC81",
+  "walking": {
+    "runId": "f331ca8c80c84ef1b6f62eaa2a1ca0b1",
+    "output": [
+      "ARM64 CPU inference PASS. Walking PASS. Episode outcome SUCCESS."
+    ]
+  },
+  "route": {
+    "runId": "b988f214a9ac41148a8f45ace97a4035",
+    "output": [
+      "ARM64 routes PASS. 60 units and 5 x 25 units. No resets between goals."
+    ]
+  },
+  "viewer": {
+    "runId": "69224d44a88b441b83d5252ad856da48",
+    "output": [
+      "Viewer PASS. 29 checks.",
+      "ARM64 CPU inference PASS. Walking PASS. Episode outcome SUCCESS."
+    ]
+  },
+  "ground": {
+    "runId": "096cace0c3724fd28b7a2708792bd6a0",
+    "output": [
+      "Ground fixture PASS. Expected FAIL for leg1 contact, exit 1."
+    ]
+  },
+  "batch": {
+    "runId": "0c3ce993a4574e27bbe6c7a1d75e1437",
+    "output": [
+      "ARM64 batch PASS. Goals 39, timeouts 1, walking 40/40."
+    ]
+  },
+  "camera": {
+    "frames": 408,
+    "stepSeconds": 0.04,
+    "previousMeanPitchDelta": 0.25086990024937644,
+    "newMeanPitchDelta": 3.4912718203167062E-06,
+    "previousMeanHeightDelta": 0.008863608478803001,
+    "newMeanHeightDelta": 0.005437364089775561,
+    "largestCenterErrorDegrees": 6.111157
+  },
+  "cameraMethod": "15-unit five-goal course, same sampled poses at 25 Hz. Reconstructed previous camera vs revised viewer. Excludes pairs spanning a contact counter change and first two frames. Mean absolute frame-to-frame deltas in degrees and world units.",
+  "limits": "One allocation lifetime warning during accelerated batch (age 10, limit 4). Manual comfort and real mouse/keyboard walkthrough pending."
+}

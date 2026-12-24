@@ -1,5 +1,6 @@
 using UnityEngine;
 using Unity.MLAgents.Actuators;
+using Unity.MLAgentsExamples;
 
 namespace WoARobotics
 {
@@ -12,6 +13,8 @@ namespace WoARobotics
         static readonly Color Blue = RGB(0x7BC9FF), Amber = RGB(0xFFBF79), Inactive = RGB(0x738697);
         readonly GUIStyle text;
         readonly CrawlerViewer viewer;
+        readonly BodyPart[] upper = new BodyPart[4], lower = new BodyPart[4];
+        JointDriveController drives;
 
         public CrawlerPanel(CrawlerViewer viewer)
         {
@@ -75,6 +78,42 @@ namespace WoARobotics
             }
         }
 
+        void DrawInspector(CrawlerAgent agent)
+        {
+            if (!drives)
+            {
+                drives = agent.GetComponent<JointDriveController>();
+                var parts = drives.bodyPartsDict;
+                upper[0] = parts[agent.leg0Upper]; lower[0] = parts[agent.leg0Lower];
+                upper[1] = parts[agent.leg1Upper]; lower[1] = parts[agent.leg1Lower];
+                upper[2] = parts[agent.leg2Upper]; lower[2] = parts[agent.leg2Lower];
+                upper[3] = parts[agent.leg3Upper]; lower[3] = parts[agent.leg3Lower];
+            }
+            Label(30, 603, 180, 24, "AI INSPECTOR", 14, Mint, TextAnchor.MiddleLeft, true);
+            Label(163, 603, 246, 24, "Drive limits  /  % of maximum", 14, Soft, TextAnchor.MiddleRight);
+            Label(30, 626, 60, 22, "Leg", 14, Soft);
+            Label(86, 626, 93, 22, "Foot", 14, Soft);
+            Label(183, 626, 100, 22, "Upper", 14, Soft);
+            Label(301, 626, 100, 22, "Lower", 14, Soft);
+            for (int i = 0; i < 4; ++i)
+            {
+                float y = 648 + 23 * i;
+                bool down = lower[i].groundContact.touchingGround;
+                Label(30, y, 50, 21, i.ToString(), 15, White);
+                Label(86, y, 90, 21, down ? "Ground" : "Air", 15, down ? Mint : Soft);
+                Drive(183, y, upper[i]);
+                Drive(301, y, lower[i]);
+            }
+        }
+
+        void Drive(float x, float y, BodyPart part)
+        {
+            float value = Mathf.Clamp01(part.currentStrength / drives.maxJointForceLimit);
+            Fill(new Rect(x, y + 8, 60, 6), Button);
+            Fill(new Rect(x, y + 8, 60 * value, 6), Blue);
+            Label(x + 62, y, 45, 21, Mathf.RoundToInt(value * 100) + "%", 14, White, TextAnchor.MiddleRight);
+        }
+
         float spacing = 25, bearing;
         static readonly int[] Presets = { 10, 25, 40, 60 };
 
@@ -114,8 +153,10 @@ namespace WoARobotics
         {
             var e = viewer.Episodes;
             Fill(new Rect(0, 0, 440, height), Background);
-            Label(20, 9, 305, 39, "Crawler", 28, White, TextAnchor.MiddleLeft, true);
-            Label(190, 14, 230, 32, "Windows on Arm", 16, Soft, TextAnchor.MiddleRight);
+            Label(20, 9, 100, 39, "Crawler", 24, White, TextAnchor.MiddleLeft, true);
+            Label(120, 14, 140, 32, "Windows on Arm", 15, Soft);
+            if (Press(new Rect(264, 12, 156, 36), viewer.InspectorVisible ? "Walking check (I)" : "AI Inspector (I)", !viewer.IsChecking))
+                viewer.ToggleInspector();
             if (!e.Ready || viewer.Policy == null)
             {
                 Label(22, 80, 396, 60, "Loading the pretrained policy...", 18, Soft);
@@ -160,6 +201,9 @@ namespace WoARobotics
             Label(20, 525, 400, 43, hint, 15, Soft);
             Label(20, 567, 400, 26, $"Wins  {e.Session.successes}     Failures / timeouts  {e.Session.failures}     Resets  {e.Session.explicitResets}", 14, Soft);
             Fill(new Rect(16, 598, 408, 150), Card);
+            if (viewer.InspectorVisible && !locked) DrawInspector(e.Agent);
+            else
+            {
             string result = !check ? "READY" : locked ? "CHECKING" : check.Report.result;
             Label(33, 601, 245, 26, "WALKING CHECK", 14, Soft, TextAnchor.MiddleLeft, true);
             Label(264, 601, 140, 26, result, 15, result == "FAIL" ? Amber : Mint, TextAnchor.MiddleRight, true);
@@ -169,6 +213,7 @@ namespace WoARobotics
                 : $"Episode {check.Report.episodeNumber} failed. Check the report for details.";
             Label(33, 626, 374, 60, summary, 16, White);
             if (Press(new Rect(33, 690, 374, 42), "Validate episode (up to 20 s)", !locked)) viewer.RunCheck();
+            }
             Fill(new Rect(21, 771, 27, 3), Blue);
             Label(55, 754, 98, 36, "Actual path", 15, Blue);
             for (int i = 0; i < 3; i++) Fill(new Rect(158 + i * 10, 771, 6, 3), Mint);

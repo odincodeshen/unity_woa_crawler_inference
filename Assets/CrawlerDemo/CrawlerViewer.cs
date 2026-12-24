@@ -8,6 +8,11 @@ namespace WoARobotics {
   bool snap=true,dragging;Vector3 lastMouse;
   int framedEpisode,framedStation;
   float yaw=225,pitch=24,distance=12;
+  float followYaw;
+  Vector3 focus;
+  bool resetFocus=true;
+  public bool InspectorVisible {get; private set;}
+  public void ToggleInspector(){if(!IsChecking)InspectorVisible=!InspectorVisible;}
   public float CameraYaw => yaw;
   public float CameraPitch => pitch;
   public float CameraDistance => distance;
@@ -18,7 +23,7 @@ namespace WoARobotics {
   Rect CameraPanel => new Rect(Screen.width/UIScale-420,Screen.height/UIScale-137,400,119);
   public void Orbit(float horizontal,float vertical){if(!float.IsFinite(horizontal)||!float.IsFinite(vertical))return;Overview=false;yaw=Mathf.Repeat(yaw+horizontal,360);pitch=Mathf.Clamp(pitch+vertical,10,80);snap=true;}
   public void Zoom(float amount){if(!float.IsFinite(amount))return;Overview=false;distance=Mathf.Clamp(distance+amount,6,35);snap=true;}
-  public void ToggleOverview(){Overview=!Overview;snap=true;if(Overview)ShowSetup=false;}
+  public void ToggleOverview(){Overview=!Overview;snap=resetFocus=true;if(Overview)ShowSetup=false;}
   public void StartRoute(bool five,float spacing,float bearing){
    if(IsChecking||!Episodes.Ready)return;
    Episodes.StartRoute(five,spacing,bearing);
@@ -42,6 +47,7 @@ namespace WoARobotics {
   public void RunCheck(){if(!IsChecking&&Episodes.Ready)CrawlerVerification.BeginFromUI();}
   void Update(){
    ResizeView();
+   if(Input.GetKeyDown(KeyCode.I))ToggleInspector();
    if(Input.GetKeyDown(KeyCode.Escape))Application.Quit();if(Input.GetKeyDown(KeyCode.N))NextEpisode();if(Input.GetKeyDown(KeyCode.P))TogglePause();if(Input.GetKeyDown(KeyCode.V))ResetView();
    if(Input.GetKeyDown(KeyCode.M))ToggleOverview();
    var mouse=Input.mousePosition;var guiMouse=new Vector2(mouse.x/UIScale,(Screen.height-mouse.y)/UIScale);
@@ -55,10 +61,11 @@ namespace WoARobotics {
    if(!SelectedAgent||!view||!Episodes.Ready)return;
    var record=Episodes.Current;
    // Aim once per new goal. The user can still orbit freely between contacts.
-   if(record.spacing>0&&(framedEpisode!=record.number||framedStation!=record.goals.Count)){
+   bool newEpisode=framedEpisode!=record.number;
+   if(newEpisode){snap=resetFocus=true;framedEpisode=record.number;}
+   if(record.spacing>0&&(newEpisode||framedStation!=record.goals.Count)){
     var direction=SelectedAgent.body.position-Episodes.Target.position;
     yaw=Mathf.Repeat(Mathf.Atan2(direction.x,direction.z)*Mathf.Rad2Deg,360);
-    framedEpisode=record.number;
     framedStation=record.goals.Count;
    }
    view.orthographic=Overview;
@@ -72,12 +79,22 @@ namespace WoARobotics {
     view.transform.SetPositionAndRotation(centerPoint+Vector3.up*95,Quaternion.Euler(90,0,0));
     return;
    }
+   // Orbit and aim around the same filtered point. Reject footfall bob more
+   // strongly than forward motion. Never feed the camera back into physics.
    Vector3 center=SelectedAgent.body.position+Vector3.up*.3f;
-   float a=yaw*Mathf.Deg2Rad,p=pitch*Mathf.Deg2Rad;
-   Vector3 goal=center+distance*new Vector3(Mathf.Sin(a)*Mathf.Cos(p),Mathf.Sin(p),Mathf.Cos(a)*Mathf.Cos(p));
-   view.transform.position=snap?goal:Vector3.Lerp(view.transform.position,goal,1-Mathf.Exp(-7*Time.unscaledDeltaTime));
-   snap=false;
-   view.transform.LookAt(center);
+   float dt=Time.unscaledDeltaTime;
+   if(resetFocus)focus=center;
+   else if(Time.timeScale>0){
+    float y=Mathf.Lerp(focus.y,center.y,1-Mathf.Exp(-3f*dt));
+    focus=Vector3.Lerp(focus,center,1-Mathf.Exp(-10f*dt));
+    focus.y=y;
+   }
+   if(snap)followYaw=yaw;
+   else if(Time.timeScale>0)followYaw=Mathf.LerpAngle(followYaw,yaw,1-Mathf.Exp(-4.5f*dt));
+   float a=followYaw*Mathf.Deg2Rad,p=pitch*Mathf.Deg2Rad;
+   view.transform.position=focus+distance*new Vector3(Mathf.Sin(a)*Mathf.Cos(p),Mathf.Sin(p),Mathf.Cos(a)*Mathf.Cos(p));
+   view.transform.LookAt(focus);
+   resetFocus=snap=false;
   }
   void OnGUI(){
    if(panel==null)panel=new CrawlerPanel(this);

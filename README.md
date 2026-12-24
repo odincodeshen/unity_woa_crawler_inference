@@ -8,10 +8,12 @@ Use this sample to verify that a native Windows ARM64 Unity Player can run a phy
 
 ## Try the five-target course
 
-1. On Windows on Arm, install and license Unity **6000.6.11f1** with the **ARM64 Editor** and **Windows ARM64 Mono Player support**.
+1. On Windows on Arm, install and license Unity **6000.7.1f1** with the **ARM64 Editor** and **Windows ARM64 Mono Player support**.
 2. Clone or download this repository. In Unity Hub, select **Projects > Add > Add project from disk** and choose the folder containing `Assets`, `Packages`, and `ProjectSettings`.
 3. Open the project, wait for packages to load, then select **Tools > Crawler > Open Crawler** and press **Play**.
 4. To match the demo, set **Distance per leg** to **15** and **Bearing** to **0°**. Select **Start 5 targets**. Press **M** to switch between follow and overhead views.
+
+Press **I** to see foot contacts and joint drive limits in **AI Inspector**. Pause with **P** to inspect a turn. Press **I** again to return to the walking check.
 
 ## Verify native ARM64 inference
 

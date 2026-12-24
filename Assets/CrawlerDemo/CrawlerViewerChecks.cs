@@ -25,12 +25,16 @@ public class CrawlerViewerChecks : MonoBehaviour {
    Check(policy!=null && policy.Model.StartsWith("Crawler",StringComparison.OrdinalIgnoreCase) &&
      policy.Backend=="CPU" && policy.Architecture=="Arm64","Panel identifies selected Crawler worker and ARM64 runtime");
    Check(policy.Observations==32 && policy.Actions==20 && policy.Joints==8,"Panel shows 32 observations, 20 actions and 8 joints");
+   viewer.ToggleInspector();
+   Check(viewer.InspectorVisible,"Inspector replaces walking controls");
    viewer.TogglePause();Check(Time.timeScale==0,"Pause freezes simulation");
   }catch(Exception ex){failure=ex.ToString();}
   if(failure!=null){Finish(false,failure);yield break;}
   Vector3 pose=e.Agent.body.position;float fixedTime=Time.fixedTime;for(int i=0;i<5;i++)yield return null;
   try{
    Check(Time.fixedTime==fixedTime&&Vector3.Distance(pose,e.Agent.body.position)<.0001f,"Physics remains frozen across rendered frames");
+   viewer.ToggleInspector();
+   Check(!viewer.InspectorVisible,"Inspector closes while paused");
    float oldYaw=viewer.CameraYaw;viewer.Orbit(90,1000);viewer.Zoom(-1000);
    Check(Mathf.Abs(Mathf.DeltaAngle(oldYaw,viewer.CameraYaw)-90)<.01f&&viewer.CameraPitch==80&&viewer.CameraDistance==6,"Camera orbit and zoom limits work while paused");
 

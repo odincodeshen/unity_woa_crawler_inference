@@ -1,6 +1,6 @@
 # Validate Crawler on Windows on Arm
 
-Open this Unity project with the ARM64 Editor **6000.6.11f1** and Windows ARM64 Mono Player support. Unity restores the package versions in `Packages/packages-lock.json`. The scene uses the bundled pretrained Crawler policy and runs inference locally.
+Open this Unity project with the ARM64 Editor **6000.7.1f1** and Windows ARM64 Mono Player support. Unity restores the package versions in `Packages/packages-lock.json`. The scene uses the bundled pretrained Crawler policy and runs inference locally.
 
 ## Interactive check
 
@@ -11,6 +11,16 @@ Open this Unity project with the ARM64 Editor **6000.6.11f1** and Windows ARM64 
 5. Stop Play Mode, select **Tools > Crawler > Build ARM64**, and run `Build-Crawler-ARM64/CrawlerTutorial.exe`. Keep the runtime files and notices with the EXE. The generated folder ending in `_BackUpThisFolder_ButDontShipItWithYourGame` is for local backup only.
 
 The default interactive data directory is `%USERPROFILE%\AppData\LocalLow\OdinShen\CrawlerTutorial`. Find session records under `CrawlerEpisodes` and walking checks under `CrawlerReports`. Each check uses a new run ID.
+
+## Inspect a turn
+
+Choose **AI Inspector (I)** to replace the walking check with live values for legs 0–3. Start a five-target course. Press **P** after the first contact and compare the four foot states. Select **Walking check (I)** to restore the verification controls. Changing the panel leaves the simulation and policy unchanged.
+
+- **Ground / Air** reports the lower leg's current ground contact.
+- **Upper / Lower** shows the drive limit of each joint as a percentage of its configured maximum. The raw action is mapped from −1…1 to 0…100%. This is a limit, not a force measurement.
+- The policy chart still shows all 20 signed action values. For leg 0, rotation slots 0, 1 and 8 and strength slots 12 and 16 use zero-based indexing.
+
+Follow mode filters the body height more strongly than horizontal motion. The camera orbits and aims around the same filtered point. At a new station, it turns along the shortest arc. Press **M** for the overhead view or **V** to reset the camera.
 
 ## Compare routes
 
@@ -48,7 +58,13 @@ On 2026-12-14, the ARM64 Player built from `a44a591` reached the single goal 60 
 
 Editor Play Mode, ARM64 CPU walking, 27 programmatic viewer checks and the expected ground failure also passed. The separate 40-episode regression recorded 39 goals, one timeout, 40 qualifying walks and zero unexpected resets. The accelerated batch log contains 8 allocation-lifetime warnings. The cause remains unresolved. The route check produced no such warnings.
 
-## Earlier validation results
+## Unity 6.7 LTS validation
+
+On 24 December 2026, an isolated source copy was imported with Unity 6000.7.1f1 for Windows Arm64. Editor Play Mode and the native Mono Player both reported CPU inference. The walking run reached its goal. The route check completed the single goal and all five contacts. The viewer passed 29 programmatic checks including the inspector toggle. A deliberate ground contact triggered the expected failure.
+
+In a separate accelerated 40-episode run, all 40 qualified as walking, 39 reached the goal and one timed out. There were no ground failures or unexpected resets. Unity logged one allocation lifetime warning (age 10, limit 4). Its cause is unresolved. These checks do not measure viewing comfort or throughput. See the [run identifiers and camera measurements](evidence/lts-6.7.json).
+
+## Earlier validation results (Unity 6.6)
 
 The author tested runtime commit `83f28fe3d9fcade555baa815e6c17b8ac2b9a091` on one Windows on Arm device on 2026-12-14. See [build, dependency and run identifiers](evidence/validation.json). The model, library and notice hashes identify the tested inputs and outputs.
 
