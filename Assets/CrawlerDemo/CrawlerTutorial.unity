@@ -1,5 +1,7 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
+# Modified by Odin Shen and contributors from Unity Technologies' ML-Agents Crawler scene (Apache-2.0).
+# Tutorial viewer, inference settings and scene layout changed. See ThirdParty/UnityMLAgents/SOURCE.md.
 --- !u!29 &1
 OcclusionCullingSettings:
   m_ObjectHideFlags: 0

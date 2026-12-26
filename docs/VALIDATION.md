@@ -1,12 +1,14 @@
 # Validate Crawler on Windows on Arm
 
+For the control panel, first turn and policy inputs, see the demo guide in [English](DEMO.md) or [繁體中文](DEMO.zh-TW.md).
+
 Open this Unity project with the ARM64 Editor **6000.7.1f1** and Windows ARM64 Mono Player support. Unity restores the package versions in `Packages/packages-lock.json`. The scene uses the bundled pretrained Crawler policy and runs inference locally.
 
 ## Interactive check
 
 1. Select **Tools > Crawler > Open Crawler**, then press **Play**. One robot starts walking toward the green cube.
 2. Watch the model, worker backend, process architecture, observation and action counts, and joint count. The first 12 bars show the last rotation commands and the last eight show drive strengths. The bars use a display range of âˆ’1 to 1. The panel reads stored actions without changing the controller.
-3. Use **P** to pause, right-drag to orbit, scroll to zoom and **V** to restore the camera. When the robot touches the target, falls or runs out of time, the simulation freezes. Press **N** to run a new episode with the same weights.
+3. Use **P** to pause, right-drag to orbit, scroll to zoom and **V** to restore the camera. The simulation freezes when the robot touches the final target, falls or runs out of time. Press **N** to run a new episode with the same weights.
 4. **Validate episode** starts a separate measurement for up to 20 simulated seconds. It stops early if the robot reaches the goal or fails. The walking result is labeled with the measured episode number. A normal goal attempt has a 30-second limit.
 5. Stop Play Mode, select **Tools > Crawler > Build ARM64**, and run `Build-Crawler-ARM64/CrawlerTutorial.exe`. Keep the runtime files and notices with the EXE. The generated folder ending in `_BackUpThisFolder_ButDontShipItWithYourGame` is for local backup only.
 
