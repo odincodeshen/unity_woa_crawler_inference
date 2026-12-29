@@ -64,6 +64,8 @@ Editor Play Mode, ARM64 CPU walking, 27 programmatic viewer checks and the expec
 
 On 24 December 2026, an isolated source copy was imported with Unity 6000.7.1f1 for Windows Arm64. Editor Play Mode and the native Mono Player both reported CPU inference. The walking run reached its goal. The route check completed the single goal and all five contacts. The viewer passed 29 programmatic checks including the inspector toggle. A deliberate ground contact triggered the expected failure.
 
+Compare the [full walking report](evidence/walking-report-6.7.json) with the [run summary](evidence/lts-6.7.json). The report's `runId` matches `walking.runId` in the summary. Only `episodeReportPath` has been edited to replace the local user directory with `%USERPROFILE%` and normalize path separators.
+
 In a separate accelerated 40-episode run, all 40 qualified as walking, 39 reached the goal and one timed out. There were no ground failures or unexpected resets. Unity logged one allocation lifetime warning (age 10, limit 4). Its cause is unresolved. These checks do not measure viewing comfort or throughput. See the [run identifiers and camera measurements](evidence/lts-6.7.json).
 
 ## Earlier validation results (Unity 6.6)
